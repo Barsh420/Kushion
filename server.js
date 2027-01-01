@@ -110,7 +110,7 @@ async function api(req,res,url){
    const kind=url.searchParams.get('kind')||'movie';
    const tmdbId=String(url.searchParams.get('tmdbId')||url.searchParams.get('id')||'').trim();
    const season=Number(url.searchParams.get('season')||1),episode=Number(url.searchParams.get('episode')||1);
-   if(!/^\\d+$/.test(tmdbId))return fail(res,400,'A TMDB ID is required.');
+   if(!/^\d+$/.test(tmdbId))return fail(res,400,'A TMDB ID is required.');
    return ok(res,await stremio.streams(prof,metadata,kind,tmdbId,season,episode));
  }
  if(p==='/api/profiles'&&post){
