@@ -319,3 +319,23 @@ nav a[aria-current]{color:var(--green)}nav a[aria-current]:after{background:var(
 #main>.row:first-child,#main>div:first-child>.row:first-child{margin-top:12px}
 @media(min-height:640px) and (min-width:801px){.embed-box>#embed-frame{width:min(100%,calc((100vh - 310px)*16/9))!important;align-self:center}}
 @media(max-width:600px){.embed-box{padding:12px}.embed-controls #save-title{width:100%;justify-content:center}}
+
+/* HotBox TorrentIO/addon visual language — intentionally matched to HotBoxTV */
+.panel{background:#1b0d2f;border:1px solid #3a1f5d;border-radius:14px;padding:16px;margin-bottom:16px}
+.panel.hl{border-color:color-mix(in srgb,#5ef08f 40%,transparent);background:linear-gradient(160deg,#1b0d2f,color-mix(in srgb,#5ef08f 10%,#0d0418))}
+.addon{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #3a1f5d}
+.addon:first-of-type{border-top:0}
+.addon img{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#0c0414;flex:none}
+.addon .info{flex:1;min-width:0}.addon .nm{font-weight:700}.addon .ds{color:#a396bb;font-size:13.5px}
+.tgrid{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 2px}
+.tfield{display:flex;flex-direction:column;gap:6px;flex:1;min-width:200px}
+.tfield>span{font-size:12px;color:#a396bb;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tsec{margin-top:16px}
+.tsec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tsec-h>span{font-size:12px;color:#a396bb;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tlink{background:none;border:0;color:#5ef08f;cursor:pointer;font-size:13px;font-weight:600;padding:0}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{background:#1a0f2e;border:1px solid #3a1f5d;color:#efe8f8;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;line-height:1.15;white-space:nowrap}
+.tchip.on{background:#a855f7;border-color:#a855f7;color:#fff}
+.tlang{max-height:230px;overflow:auto;border:1px solid #3a1f5d;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px}
+.tlang .chk{color:#efe8f8}
