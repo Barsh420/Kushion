@@ -11,6 +11,13 @@ const zip=path.join(cache,`electron-v${ELECTRON}-win32-x64.zip`);
 const run=(cmd,args,opts={})=>{const r=spawnSync(cmd,args,{stdio:'inherit',...opts});if(r.error)throw r.error;if(r.status)throw Error(path.basename(cmd)+' failed with code '+r.status)};
 const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
+async function ensureBuildDependencies(){
+ const pe=path.join(here,'node_modules','pe-library','package.json');
+ if(fs.existsSync(pe))return;
+ console.log('Installing missing installer dependency: pe-library@2.0.3');
+ run(process.platform==='win32'?'npm.cmd':'npm',['install','--prefix',here,'--no-save','--no-package-lock','pe-library@2.0.3']);
+ if(!fs.existsSync(pe))throw Error('pe-library installation did not complete.');
+}
 async function download(file,url,sha){
  if(fs.existsSync(file)&&hash(file)===sha)return;
  console.log('Downloading '+url);
@@ -39,6 +46,7 @@ function appFiles(){
 }
 // The name and icon here are what Windows shows in the Volume Mixer and Task Manager.
 async function brand(){
+ await ensureBuildDependencies();
  const R=await import('./node_modules/resedit/dist/index.js');
  const exe=R.NtExecutable.from(fs.readFileSync(path.join(build,'electron.exe')),{ignoreCert:true}),res=R.NtExecutableResource.from(exe);
  const icon=R.Data.IconFile.from(fs.readFileSync(path.join(root,'windows','Kushion.ico')));
