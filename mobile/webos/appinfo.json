@@ -1,0 +1,14 @@
+{
+  "id": "com.kushion.app",
+  "version": "0.0.0",
+  "vendor": "Kushion",
+  "type": "web",
+  "main": "index.html",
+  "title": "Kushion",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#1a0b2e",
+  "iconColor": "#1a0b2e",
+  "resolution": "1280x720",
+  "disableBackHistoryAPI": false
+}

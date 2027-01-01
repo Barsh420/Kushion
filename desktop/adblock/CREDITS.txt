@@ -1,0 +1,8 @@
+engine.js: @ghostery/adblocker 2.20.7, Mozilla Public License 2.0, https://github.com/ghostery/adblocker (bundled, unmodified).
+
+Filter lists (unmodified, in lists\\; newer copies are downloaded from the same projects):
+easylist.txt, easyprivacy.txt: The EasyList authors, https://easylist.to/. GPLv3 or CC BY-SA 3.0.
+ubo-*.txt: uBlock Origin filters, https://github.com/uBlockOrigin/uAssets. GPLv3.
+adguard-base.txt: AdGuard Base filter, https://github.com/AdguardTeam/AdguardFilters. GPLv3.
+
+Kushion is not affiliated with or endorsed by these projects.

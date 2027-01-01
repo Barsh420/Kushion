@@ -1,0 +1,18 @@
+/* Phones and TVs only. The desktop app does not load this file. */
+html{-webkit-tap-highlight-color:transparent}
+.tv :focus{outline:3px solid var(--green)!important;outline-offset:3px}
+.tv .card a:focus .pic{border-color:var(--green)}.tv .strip{scroll-snap-type:none}
+.fill-player #embed-frame{position:fixed!important;top:0;left:0;width:100vw!important;height:100vh!important;z-index:900;border-radius:0;aspect-ratio:auto;padding:0!important}
+.fill-player #embed-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%}.fill-player .top,.fill-player .guide{display:none}
+/* TVs without the aspect-ratio property */
+.no-ratio .embed-frame{height:0;padding-top:56.25%}.no-ratio .embed-frame>*{position:absolute;top:0;left:0;width:100%;height:100%}.no-ratio .embed-frame>p{display:flex;align-items:center;justify-content:center;margin:0}
+/* .no-ratio pictures */
+.no-ratio .pic:before{content:'';display:block;width:100%;padding-top:150%}.no-ratio .wide .pic:before,.no-ratio .card.wide .pic:before{padding-top:56.25%}.no-ratio .kcard:not(.wide) .pic:before{padding-top:150%}.no-ratio .pic>*,.no-ratio .pic:before{grid-area:1/1}.no-ratio .kwatch video{height:60vh}
+/* title page */
+.no-gap .player-tools>*+*{margin-left:10px}
+/* TVs without gap between flex items */
+.no-gap .bar>*+*{margin-left:34px}.no-gap nav>*+*{margin-left:26px}.no-gap .tools>*+*{margin-left:10px}.no-gap .rowhead>*+*{margin-left:13px}.no-gap .rowhead>.arrows{margin-left:auto}.no-gap .arrows>*+*{margin-left:8px}
+.no-gap .actions>*+*{margin-left:12px}.no-gap .facts>*+*{margin-left:16px}.no-gap .btn .i{margin-right:8px}.no-gap .tabs>*+*{margin-left:8px}.no-gap footer>*+*{margin-left:26px}.no-gap .switch>*+*{margin-left:12px}
+.no-gap .brand>*+*{margin-left:10px}.no-gap .pager>*+*{margin-left:12px}.no-gap .foot>*+*{margin-left:12px}.no-gap .kicker>*+*{margin-left:10px}.no-gap .embed-controls>*+*{margin-left:12px}.no-gap .provider-status-row>*+*{margin-left:12px}.no-gap .episode>*+*{margin-left:9px}.no-gap .guide-foot>*+*,.no-gap .guide-head>*+*{margin-left:10px}.no-gap .filter>*+*{margin-left:13px}.no-gap .profile>*+*{margin-left:6px}.no-gap .people>*+*{margin-left:20px}
+@media(max-width:800px){.blockers{height:34px;padding:0 8px}}
+.no-gap .dots>*+*{margin-left:5px}.no-gap .guide-head span .i,.no-gap .facts .i{margin-right:6px}
