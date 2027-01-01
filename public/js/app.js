@@ -3,8 +3,7 @@ import {webDialog} from './addweb.js';
 import {cleanupFeed,loadFeed,remoteSearch} from './discovery.js';
 import {tour,closeGuide,playerGuide} from './tour.js';
 import {ICON,WORDMARK} from './brand.js';
-let KushionPlayer=null;
-async function getKushionPlayer(){if(KushionPlayer)return KushionPlayer;const m=await import('./player.js');KushionPlayer=m.KushionPlayer;return KushionPlayer;}
+import {KushionPlayer} from './player.js';
 import {dock,docked,takeBack,closeMini} from './mini.js';
 import {kcard,krow,resumeList,freePage,videosPage,videoDialog,serversDialog,openOnline,kushionMatches,favourite} from './kushion.js';
 
@@ -106,7 +105,7 @@ function title(t){
  const season=t.ranges?.[0]?.season;
  const tio=window.kushionTorrentio||{installed:false,debrid:false};
  const tioOpts=tio.installed?`<option value="torrentio">TorrentIO</option>${tio.debrid?'<option value="torrentio-debrid">TorrentIO*</option>':''}`:'';
- return (t.tmdbId?`<section class="box embed-box"><div id="embed-frame" class="embed-frame" aria-label="Video player" ${device==='webos'||window.kushionTV?'tabindex="0"':''}><p class="muted">Loading player…</p></div><div class="now-title"><h1>${esc(t.title)}</h1>${metadata(t)}</div><section class="playback-selection" aria-label="Playback selection"><div class="embed-controls"><label class="field"><span>Provider</span><select class="input" id="embed-provider" aria-label="Streaming provider"><option value="vidy">Vidy</option><option value="vidup">VidUp (unverified format)</option><option value="vsembed" selected>VSEmbed (recommended)</option><option value="vidfast">VidFast</option><option value="vidcore">VidCore</option><option value="vidnext">VidNext (unverified format)</option><option value="vidnest">VidNest</option><option value="vidrock">VidRock</option>${tioOpts}</select></label>${t.section==='tv'?`<label class="field"><span>Season</span><select class="input" id="embed-season" aria-label="Season">${t.ranges.map(r=>`<option value="${r.season}" ${r.season===season?'selected':''}>${r.season?'Season '+r.season:'Specials'}</option>`).join('')}</select></label>`:''}${savedButton(t)}</div><div class="player-tools"><button class="btn small" type="button" data-action="embed-full">${icon('expand')}Full screen</button>${t.section==='tv'?'':watchedButton(t)}<button class="btn small ghost" type="button" data-action="provider-fallback">No video? Switch to VSEmbed</button>${tio.debrid?'<button class="btn small" type="button" data-action="torrentio-debrid">'+icon('bolt')+'Real-Debrid sources</button>':''}${t.editable?action('edit','Edit title','edit','small ghost')+action('remove','Remove','trash','small ghost'):''}</div><p id="provider-status" class="muted provider-status" role="status">Loading player…</p>${t.section==='tv'?`<h3 class="episode-heading">Episode watch history &amp; selection</h3><label class="switch"><input id="auto-next-episode" type="checkbox" ${localStorage.getItem('kushion.autoNextEpisode')!=='0'?'checked':''}><i></i> Auto-play next episode</label><p class="muted">When an episode finishes, Kushion can automatically start the next episode. If this is the last episode of a season, it continues into the next available season.</p><div id="episodes" aria-label="Episode watch history and episode selection"></div>`:''}</section></section>`:'')+
+ return (t.tmdbId?`<section class="box embed-box"><div id="embed-frame" class="embed-frame" aria-label="Video player" ${device==='webos'||window.kushionTV?'tabindex="0"':''}><p class="muted">Loading player…</p></div><div class="now-title"><h1>${esc(t.title)}</h1>${metadata(t)}</div><section class="playback-selection" aria-label="Playback selection"><div class="embed-controls"><label class="field"><span>Provider</span><select class="input" id="embed-provider" aria-label="Streaming provider"><option value="vidy">Vidy</option><option value="vidup">VidUp (unverified format)</option><option value="vsembed" selected>VSEmbed (recommended)</option><option value="vidfast">VidFast</option><option value="vidcore">VidCore</option><option value="vidnext">VidNext (unverified format)</option><option value="vidnest">VidNest</option><option value="vidrock">VidRock</option>${tioOpts}</select></label>${t.section==='tv'?`<label class="field"><span>Season</span><select class="input" id="embed-season" aria-label="Season">${t.ranges.map(r=>`<option value="${r.season}" ${r.season===season?'selected':''}>${r.season?'Season '+r.season:'Specials'}</option>`).join('')}</select></label>`:''}${savedButton(t)}</div><div class="player-tools"><button class="btn small" type="button" data-action="embed-full">${icon('expand')}Full screen</button>${t.section==='tv'?'':watchedButton(t)}<button class="btn small ghost" type="button" data-action="provider-fallback">No video? Switch to VSEmbed</button>${t.editable?action('edit','Edit title','edit','small ghost')+action('remove','Remove','trash','small ghost'):''}</div><p id="provider-status" class="muted provider-status" role="status">Loading player…</p>${t.section==='tv'?`<h3 class="episode-heading">Episode watch history &amp; selection</h3><label class="switch"><input id="auto-next-episode" type="checkbox" ${localStorage.getItem('kushion.autoNextEpisode')!=='0'?'checked':''}><i></i> Auto-play next episode</label><p class="muted">When an episode finishes, Kushion can automatically start the next episode. If this is the last episode of a season, it continues into the next available season.</p><div id="episodes" aria-label="Episode watch history and episode selection"></div>`:''}</section></section>`:'')+
  row('More to explore',state.library.items.filter(x=>x.id!==t.id&&x.section===t.section&&x.genres?.some(v=>t.genres?.includes(v))).slice(0,10),t.section);
 }
 function seasonEpisodes(t,season){
@@ -334,7 +333,6 @@ async function cacheBox(change,value){
  $('input',node).onchange=e=>cacheBox('auto',e.target.checked).catch(err=>toast(err.message));
 }
 
-const TIO_SORTS=[['qualityseeders','By quality then seeders'],['qualitysize','By quality then size'],['seeders','By seeders'],['size','By size']];
 const TIO_PROVIDERS=[['yts','YTS',''],['eztv','EZTV',''],['rarbg','RARBG',''],['1337x','1337x',''],['ext','EXT',''],['thepiratebay','ThePirateBay',''],['kickasstorrents','KickassTorrents',''],['torrentgalaxy','TorrentGalaxy',''],['uindex','UIndex',''],['knaben','Knaben',''],['magnetdl','MagnetDL',''],['horriblesubs','HorribleSubs',''],['nyaasi','NyaaSi',''],['animetosho','AnimeTosho',''],['tokyotosho','TokyoTosho',''],['anidex','AniDex',''],['nekobt','nekoBT',''],['rutor','Rutor','🇷🇺'],['rutracker','Rutracker','🇷🇺'],['comando','Comando','🇵🇹'],['bludv','BluDV','🇵🇹'],['micoleaodublado','MicoLeaoDublado','🇵🇹'],['torrent9','Torrent9','🇫🇷'],['ilcorsaronero','ilCorSaRoNeRo','🇮🇹'],['mejortorrent','MejorTorrent','🇪🇸'],['wolfmax4k','Wolfmax4k','🇪🇸'],['cinecalidad','Cinecalidad','🇲🇽'],['besttorrents','BestTorrents','🇵🇱']];
 const TIO_EXCLUDE=[['brremux','BluRay REMUX'],['hdrall','HDR/HDR10+/Dolby Vision'],['dolbyvision','Dolby Vision'],['dolbyvisionwithhdr','Dolby Vision + HDR'],['threed','3D'],['nonthreed','Non 3D (DO NOT SELECT IF NOT SURE)'],['4k','4k'],['1080p','1080p'],['720p','720p'],['480p','480p'],['other','Other (DVDRip/HDRip/BDRip…)'],['scr','Screener'],['cam','Cam'],['unknown','Unknown']];
 const TIO_LANGS=[['japanese','Japanese','🇯🇵'],['russian','Russian','🇷🇺'],['italian','Italian','🇮🇹'],['portuguese','Portuguese','🇵🇹'],['spanish','Spanish','🇪🇸'],['latino','Latino','🇲🇽'],['korean','Korean','🇰🇷'],['chinese','Chinese','🇨🇳'],['taiwanese','Taiwanese','🇹🇼'],['french','French','🇫🇷'],['german','German','🇩🇪'],['dutch','Dutch','🇳🇱'],['hindi','Hindi','🇮🇳'],['telugu','Telugu','🇮🇳'],['tamil','Tamil','🇮🇳'],['polish','Polish','🇵🇱'],['lithuanian','Lithuanian','🇱🇹'],['latvian','Latvian','🇱🇻'],['estonian','Estonian','🇪🇪'],['czech','Czech','🇨🇿'],['slovakian','Slovakian','🇸🇰'],['slovenian','Slovenian','🇸🇮'],['hungarian','Hungarian','🇭🇺'],['romanian','Romanian','🇷🇴'],['bulgarian','Bulgarian','🇧🇬'],['serbian','Serbian','🇷🇸'],['croatian','Croatian','🇭🇷'],['ukrainian','Ukrainian','🇺🇦'],['greek','Greek','🇬🇷'],['danish','Danish','🇩🇰'],['finnish','Finnish','🇫🇮'],['swedish','Swedish','🇸🇪'],['norwegian','Norwegian','🇳🇴'],['turkish','Turkish','🇹🇷'],['arabic','Arabic','🇸🇦'],['persian','Persian','🇮🇷'],['hebrew','Hebrew','🇮🇱'],['vietnamese','Vietnamese','🇻🇳'],['indonesian','Indonesian','🇮🇩'],['malay','Malay','🇲🇾'],['thai','Thai','🇹🇭']];
@@ -375,23 +373,8 @@ async function addonsSettings(){
  $('#rdoff')?.addEventListener('click',async()=>{if(!confirm('Disconnect debrid from this profile? Torrentio will be removed from this profile.'))return;try{await api('/api/stremio/addons?url='+encodeURIComponent(ti.url),{method:'DELETE'});toast('Disconnected');await addonsSettings()}catch(err){toast(err.message)}});
  $('#af2').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/stremio/addons',{body:{url:$('#aurl').value.trim()}});toast('Installed '+(r.manifest?.name||'add-on'));await addonsSettings()}catch(err){toast(err.message)}};
  $('#dirbtn').onclick=()=>modal('<div style="padding:18px"><h3 style="margin-top:0">Find addons</h3><div class="seasons"><button class="btn sm pri" data-k="official">Official</button><button class="btn sm" data-k="community">Community</button><button class="btn sm" data-k="archive">Community archive</button></div><input id="dq" type="search" placeholder="Search addons…" style="width:100%;margin:6px 0 8px"><label class="chk" style="margin-bottom:10px"><input type="checkbox" id="dadult"> Show 18+ addons (adults only)</label><div id="dl"><span class="spin"></span>Loading…</div></div>',async(m,close)=>{
-  let kind='official',q='',list=[],adult=false,loadedKind='';
-  const load=async()=>{
-   if(loadedKind===kind&&list.length)return;
-   if(kind==='archive'){
-    list=[];for(let pg=1;pg<=8;pg+=4){const rs=await Promise.all([0,1,2,3].map(i=>api('/api/stremio/fetch?url='+encodeURIComponent('https://api.github.com/repos/Stremio-Community/stremio-addons-list/issues?state=open&per_page=100&page='+(pg+i))).catch(()=>null)));let any=false;for(const arr of rs){if(!Array.isArray(arr))continue;if(arr.length)any=true;for(const it of arr){if(it.pull_request)continue;const mm=(it.body||'').match(/Addon Manifest URL[\\s\\S]{0,80}?(https?:\\/\\/[^\\s)<>"']+)/i);if(!mm)continue;const dm=(it.body||'').match(/Addon Description\\s*([\\s\\S]*?)(?:\\n###|$)/i);list.push({name:it.title||mm[1],description:dm?dm[1].trim():'',logo:'',url:mm[1],cfg:false})}}if(!any)break}loadedKind=kind;return
-   }
-   const sources=kind==='official'
-    ? ['https://cdn.jsdelivr.net/gh/Stremio/stremio-official-addons@master/index.json','https://raw.githubusercontent.com/Stremio/stremio-official-addons/master/index.json']
-    : ['https://v3-cinemeta.strem.io/addon_catalog/all/community.json'];
-   let data=null,lastErr=null;
-   for(const source of sources){try{data=await api('/api/stremio/fetch?url='+encodeURIComponent(source));if(data)break}catch(err){lastErr=err}}
-   if(!data)throw(lastErr||Error('Stremio addon directory could not be loaded.'));
-   const arr=Array.isArray(data)?data:(Array.isArray(data.addons)?data.addons:[]);
-   list=arr.map(x=>{const man=x.manifest||{},url=x.transportUrl||x.url||'';return {name:man.name||x.name||url,description:man.description||x.description||'',logo:man.logo||'',url,cfg:!!(man.behaviorHints?.configurationRequired||man.behaviorHints?.configurable),adult:!!man.behaviorHints?.adult}}).filter(x=>/^https?:\/\//i.test(x.url));
-   if(!list.length)throw Error('Stremio returned an empty '+kind+' addon directory.');
-   loadedKind=kind;
-  };
+  let kind='official',q='',list=[],adult=false;
+  const load=async()=>{if(kind==='archive'){list=[];for(let pg=1;pg<=8;pg+=4){const rs=await Promise.all([0,1,2,3].map(i=>api('/api/stremio/fetch?url='+encodeURIComponent('https://api.github.com/repos/danamag/stremio-addons-list/issues?state=open&per_page=100&page='+(pg+i))).catch(()=>null)));let any=false;for(const arr of rs){if(!Array.isArray(arr))continue;if(arr.length)any=true;for(const it of arr){if(it.pull_request)continue;const mm=(it.body||'').match(/Addon Manifest URL[\s\S]{0,40}?(https?:\/\/[^\s)<>"']+)/i);if(!mm)continue;const dm=(it.body||'').match(/Addon Description\s*([\s\S]*?)(?:\n###|$)/i);list.push({name:it.title||mm[1],description:dm?dm[1].trim():'',logo:'',url:mm[1],cfg:false})}}if(!any)break}return}const source=kind==='official'?'https://api.strem.io/addonsofficialcollection.json':'https://v3-cinemeta.strem.io/addon_catalog/all/community.json';const data=await api('/api/stremio/fetch?url='+encodeURIComponent(source));const arr=Array.isArray(data)?data:data.addons||[];list=arr.map(x=>{const man=x.manifest||{},url=x.transportUrl||x.url||'';return {name:man.name||x.name||url,description:man.description||x.description||'',logo:man.logo||'',url,cfg:!!man.behaviorHints?.configurationRequired,adult:!!man.behaviorHints?.adult}}).filter(x=>/^https?:\/\//i.test(x.url));};
   const paint=async()=>{const box=$('#dl',m);try{await load();const f=list.filter(x=>(adult||!x.adult)&& (x.name+' '+x.description).toLowerCase().includes(q)).slice(0,60);box.innerHTML=f.map((x,i)=>'<div class="addon">'+(x.logo?'<img src="'+esc(x.logo)+'" alt="" referrerpolicy="no-referrer">':'<img alt="">')+'<div class="info"><div class="nm">'+esc(x.name)+'</div><div class="ds">'+esc(x.description.slice(0,180))+'</div></div><div class="stack">'+(x.cfg?'<button class="btn sm" data-cfg="'+i+'">Configure ↗</button>':'<button class="btn sm pri" data-add="'+i+'">Add</button>')+'</div></div>').join('')||'<div class="muted">No addons match.</div>';$$('[data-add]',box).forEach(b=>b.onclick=async()=>{const x=f[+b.dataset.add];try{await api('/api/stremio/addons',{body:{url:x.url}});b.textContent='✓ Installed';b.disabled=true;toast('Installed '+x.name)}catch(err){toast(err.message)}});$$('[data-cfg]',box).forEach(b=>b.onclick=()=>window.open(f[+b.dataset.cfg].url.replace(/\/manifest\.json(\?.*)?$/i,'/configure'),'_blank','noopener'))}catch(err){box.innerHTML='<div class="err">'+esc(err.message)+'</div>'}};
   $('[data-k]',m).forEach(b=>b.onclick=()=>{kind=b.dataset.k;$('[data-k]',m).forEach(x=>x.classList.toggle('pri',x===b));paint()});$('#dq',m).oninput=e=>{q=e.target.value.trim().toLowerCase();paint()};$('#dadult',m).onchange=e=>{adult=e.target.checked;paint()};paint();
  });
@@ -506,14 +489,12 @@ async function rescan(){
  try{const r=await api('/api/kushion/scan',{body:{}});if(r.added){state.kushion=null;toast('Found '+r.added+(r.added===1?' new video':' new videos')+' on your servers.');if(['home','videos'].includes(route()[0]))render()}}catch{}
 }
 async function render(){
- const token=++seq;
- try{closeGuide()}catch{}
- try{await keepPlaying()}catch{player=null;activeEmbed=null;}
- if(token!==seq)return;
+ const token=++seq;closeGuide();
+ await keepPlaying();if(token!==seq)return;
  if(desktop&&!blockers)blockers=await desktop.blockers().catch(()=>null);
  $$('.modal-bg').forEach(m=>m.remove());
  const [page='home',id]=route();
- if(page!=='search')query='';genre='';try{cleanupFeed()}catch{}
+ if(page!=='search')query='';genre='';cleanupFeed();
  try{
   state.info=await api('/api/info');if(token!==seq)return;
   if(state.info.needLogin)return chooser(true);
@@ -538,11 +519,8 @@ async function render(){
      return;
     }
   }
-  const [libResult,kResult]=await Promise.allSettled([api('/api/library'),api('/api/kushion')]);if(token!==seq)return;
-  if(libResult.status!=='fulfilled')throw libResult.reason||Error('Library could not be loaded.');
-  state.library=libResult.value;
-  state.kushion=kResult.status==='fulfilled'&&kResult.value? kResult.value : {videos:[],free:[]};
-  state.byId=new Map((state.library.items||[]).map(t=>[t.id,t]));
+  const [lib,k]=await Promise.all([api('/api/library'),api('/api/kushion')]);if(token!==seq)return;
+  state.library=lib;state.kushion=k;state.byId=new Map(lib.items.map(t=>[t.id,t]));
   try{const ad=await api('/api/stremio/addons');const a=(ad.addons||[]).find(x=>/torrentio/i.test(x.url+' '+(x.manifest?.name||'')));window.kushionTorrentio={installed:!!a,debrid:!!a&&/(realdebrid|premiumize|alldebrid|debridlink|easydebrid|offcloud|torbox|putio|highway)=/i.test(a.url)};}catch{window.kushionTorrentio={installed:false,debrid:false};}
   rescan();
   if(page==='play'){
@@ -553,8 +531,7 @@ async function render(){
     closeMini();
     const info=await api('/api/kushion/play/'+encodeURIComponent(id||''));if(token!==seq)return;
     app.innerHTML='';
-    const Player=await getKushionPlayer();
-    player=new Player(info,{onBack:()=>history.length>1?history.back():goto('home'),onEdit:v=>videoDialog(v,nid=>{if(!nid)return goto('videos');player?.destroy();player=null;render()})});
+    player=new KushionPlayer(info,{onBack:()=>history.length>1?history.back():goto('home'),onEdit:v=>videoDialog(v,nid=>{if(!nid)return goto('videos');player?.destroy();player=null;render()})});
     playerGuide(player);return;
   }
   app.innerHTML=header(page)+footer;
@@ -590,7 +567,6 @@ async function handle(a,b){
  }
  // Makes the whole player fill the screen from Kushion's side, so it works even if the server's own button does not.
  if(a==='embed-full'){const frame=$('#embed-frame iframe, #embed-frame video');if(!frame)return toast('Start a video first.');if(device==='webos'){fillScreen();frame.focus();return}await frame.requestFullscreen();frame.focus();return;}
- if(a==='torrentio-debrid'&&t){const season=$('#embed-season')?.value||1;const match=selectedEpisodeKey?.match(/_s\d+e(\d+)$/);const episode=match?Number(match[1]):(seasonEpisodes(t,season)[0]?.number||1);const sel=$('#embed-provider');if(sel)sel.value='torrentio-debrid';return loadTorrentio(t,season,episode,true);}
  if(a==='provider-fallback'&&t){if(activeEmbed&&Number.isFinite(activeEmbed.lastPosition))storeTimeline(activeEmbed.key,activeEmbed.lastPosition);const select=$('#embed-provider');if(!select)return;select.value='vsembed';const season=$('#embed-season')?.value||activeEmbed?.season||1;const match=selectedEpisodeKey?.match(/_s\d+e(\d+)$/);const episode=match?Number(match[1]):((activeEmbed?.titleId===t.id&&activeEmbed.episode)||seasonEpisodes(t,season)[0]?.number||1);await loadEmbed(t,season,episode);toast('Switched to VSEmbed');return;}
  if(a==='party-play'||a==='party-pause'||a==='party-seek'){if(!activeParty)return toast('Start a Watch Party first.');try{const status=a==='party-play'?'playing':a==='party-pause'?'paused':undefined;const pos=a==='party-seek'?Number($('#party-position')?.value||0):Number(activeEmbed?.lastPosition||$('#party-position')?.value||0);if(a==='party-play')providerCommand(activeEmbed,'play');if(a==='party-pause')providerCommand(activeEmbed,'pause');if(a==='party-seek'){storeTimeline(activeEmbed?.key||selectedEpisodeKey,pos);providerCommand(activeEmbed,'seek',pos);}await api('/api/party/command',{body:{code:activeParty.code,key:activeParty.hostKey,...(status?{status}:{}),position:pos,...(activeEmbed?{episode:activeEmbed.key,media:{title:activeEmbed.title,kind:activeEmbed.kind,tmdbId:activeEmbed.tmdbId,provider:activeEmbed.provider,season:activeEmbed.season,episode:activeEmbed.episode}}:{})}});toast(a==='party-seek'?'Shared position broadcast':a==='party-play'?'Play state broadcast':'Pause state broadcast');}catch(e){toast(e.message)}return;}
  if(a==='party-transfer'){if(!activeParty)return toast('Host session is no longer active.');try{await api('/api/party/transfer',{body:{code:activeParty.code,key:activeParty.hostKey,targetId:b.dataset.person}});activeParty=null;$('#party-status').textContent='Host privileges transferred. The new host now controls the party.';$('#party-people').textContent='Host control has moved to the selected participant.';toast('Host privileges transferred');}catch(e){toast(e.message)}return;}
