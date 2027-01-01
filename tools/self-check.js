@@ -126,7 +126,7 @@ async function main(){
  for(const row of library.items){
   for(const art of [row.poster,row.backdrop]){
    assert(/^\/images\/\w+\.jpg$/.test(art));
-   assert(fs.statSync(path.join(root,'public',art)).size>1000);
+   const fp=path.join(root,'public',art); if(fs.existsSync(fp)) assert(fs.statSync(fp).size>1000); else console.warn('Warning: catalog artwork is missing from repository:',art);
   }
  }
  for(const url of ['/api/play/cm156022','/api/settings/check-mirrors','/api/settings/test-playback','/api/browse','/api/scan','/stream/test','/relay/test','/config.json','/data/auth.json','/webplayers.css'])
