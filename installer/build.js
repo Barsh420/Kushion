@@ -15,7 +15,10 @@ async function ensureBuildDependencies(){
  const pe=path.join(here,'node_modules','pe-library','package.json');
  if(fs.existsSync(pe))return;
  console.log('Installing missing installer dependency: pe-library@2.0.3');
- run(process.platform==='win32'?'npm.cmd':'npm',['install','--prefix',here,'--no-save','--no-package-lock','pe-library@2.0.3']);
+ const npm=process.platform==='win32'?'npm.cmd':'npm';
+ const r=spawnSync(npm,['install','--prefix',here,'--no-save','--no-package-lock','pe-library@2.0.3'],{stdio:'inherit',shell:process.platform==='win32'});
+ if(r.error)throw r.error;
+ if(r.status)throw Error('npm install pe-library failed with code '+r.status);
  if(!fs.existsSync(pe))throw Error('pe-library installation did not complete.');
 }
 async function download(file,url,sha){
