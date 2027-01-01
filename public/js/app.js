@@ -506,8 +506,10 @@ async function rescan(){
  try{const r=await api('/api/kushion/scan',{body:{}});if(r.added){state.kushion=null;toast('Found '+r.added+(r.added===1?' new video':' new videos')+' on your servers.');if(['home','videos'].includes(route()[0]))render()}}catch{}
 }
 async function render(){
- const token=++seq;closeGuide();
- await keepPlaying();if(token!==seq)return;
+ const token=++seq;
+ try{closeGuide()}catch{}
+ try{await keepPlaying()}catch{player=null;activeEmbed=null;}
+ if(token!==seq)return;
  if(desktop&&!blockers)blockers=await desktop.blockers().catch(()=>null);
  $$('.modal-bg').forEach(m=>m.remove());
  const [page='home',id]=route();
