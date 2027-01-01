@@ -538,8 +538,11 @@ async function render(){
      return;
     }
   }
-  const [lib,k]=await Promise.all([api('/api/library'),api('/api/kushion')]);if(token!==seq)return;
-  state.library=lib;state.kushion=k;state.byId=new Map(lib.items.map(t=>[t.id,t]));
+  const [libResult,kResult]=await Promise.allSettled([api('/api/library'),api('/api/kushion')]);if(token!==seq)return;
+  if(libResult.status!=='fulfilled')throw libResult.reason||Error('Library could not be loaded.');
+  state.library=libResult.value;
+  state.kushion=kResult.status==='fulfilled'&&kResult.value? kResult.value : {videos:[],free:[]};
+  state.byId=new Map((state.library.items||[]).map(t=>[t.id,t]));
   try{const ad=await api('/api/stremio/addons');const a=(ad.addons||[]).find(x=>/torrentio/i.test(x.url+' '+(x.manifest?.name||'')));window.kushionTorrentio={installed:!!a,debrid:!!a&&/(realdebrid|premiumize|alldebrid|debridlink|easydebrid|offcloud|torbox|putio|highway)=/i.test(a.url)};}catch{window.kushionTorrentio={installed:false,debrid:false};}
   rescan();
   if(page==='play'){
