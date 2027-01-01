@@ -73,6 +73,13 @@ async function main(){
  const all=re=>[...ui.matchAll(re)].map(m=>m[1]),done=new Set(all(/\ba===?'([a-z-]+)'/g));
  for(const a of [...all(/data-action="([a-z-]+)"/g),...all(/\b(?:action|ico)\('([a-z-]+)'/g)])assert(done.has(a),'The button "'+a+'" does nothing');
  const kushion=require('../lib/kushion');
+ const stremio=require('../lib/stremio');
+ assert.equal(stremio.normalizeUrl('stremio://torrentio.strem.fun/manifest.json'),'https://torrentio.strem.fun/manifest.json');
+ assert.equal(stremio.normalizeUrl('https://example.com/addon'),'https://example.com/addon/manifest.json');
+ assert.throws(()=>stremio.normalizeUrl('file:///C:/bad'));
+ assert.throws(()=>stremio.normalizeFetchUrl('http://127.0.0.1:1234/test'));
+ const seg=stremio.torrentioSegment({provider:'realdebrid',key:'abc',sort:'seeders',providers:['yts'],languages:['japanese'],exclude:['cam'],minseeders:5});
+ assert.match(seg,/providers=yts/);assert.match(seg,/sort=seeders/);assert.match(seg,/realdebrid=abc/);assert.match(seg,/language=japanese/);assert.match(seg,/qualityfilter=cam/);assert.match(seg,/minseeders=5/);
  assert.equal(kushion.FREE.length,20);
  assert(kushion.FREE.every(v=>v.servers.every(s=>s.url.startsWith('https://archive.org/download/'))));
  assert.deepEqual(kushion.parseLinks('Home | https://example.com/a.m3u8\nhttps://b.example/b.mp4').map(s=>s.name),['Home','b.example']);
