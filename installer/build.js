@@ -39,7 +39,7 @@ function appFiles(){
 }
 // The name and icon here are what Windows shows in the Volume Mixer and Task Manager.
 async function brand(){
- const R=await import('./vendor/node_modules/resedit/dist/index.js');
+ const R=await import('./node_modules/resedit/dist/index.js');
  const exe=R.NtExecutable.from(fs.readFileSync(path.join(build,'electron.exe')),{ignoreCert:true}),res=R.NtExecutableResource.from(exe);
  const icon=R.Data.IconFile.from(fs.readFileSync(path.join(root,'windows','Kushion.ico')));
  for(const g of R.Resource.IconGroupEntry.fromEntries(res.entries))
