@@ -7,6 +7,7 @@ const access=new Map();
 const discover=require('./lib/discover');
 const embeds=require('./lib/embeds');
 const watchParty=require('./lib/watch-party');
+const stremio=require('./lib/stremio');
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg','.webmanifest':'application/manifest+json'};
 function send(res, code, body, headers = {}) {
   if (res.headersSent) return;
@@ -84,6 +85,34 @@ async function api(req,res,url){
   users.recordOk('pin');return unlock(res,unlockId);
  }
  if(!current||prof.kids)return fail(res,403,'Choose an unlocked profile.');
+
+ if(p==='/api/stremio/addons'&&get){
+   return ok(res,{addons:users.getAddons(pid)});
+ }
+ if(p==='/api/stremio/addons'&&post){
+   const b=await readBody(req,1024*1024), raw=String(b.url||'').trim();
+   const replaceTorrentio=/torrentio/i.test(raw);
+   const result=await stremio.install(prof,raw,replaceTorrentio);
+   users.setAddons(pid,prof.addons);
+   return ok(res,result);
+ }
+ if(p==='/api/stremio/addons'&&method==='DELETE'){
+   const raw=url.searchParams.get('url')||'';
+   const removed=stremio.remove(prof,raw);
+   users.setAddons(pid,prof.addons);
+   return ok(res,{ok:true,removed,addons:prof.addons});
+ }
+ if(p==='/api/stremio/fetch'&&get){
+   const target=stremio.normalizeUrl(url.searchParams.get('url')||'');
+   return ok(res,await stremio.fetchJson(target));
+ }
+ if(p==='/api/torrentio/streams'&&get){
+   const kind=url.searchParams.get('kind')||'movie';
+   const tmdbId=String(url.searchParams.get('tmdbId')||url.searchParams.get('id')||'').trim();
+   const season=Number(url.searchParams.get('season')||1),episode=Number(url.searchParams.get('episode')||1);
+   if(!/^\\d+$/.test(tmdbId))return fail(res,400,'A TMDB ID is required.');
+   return ok(res,await stremio.streams(prof,metadata,kind,tmdbId,season,episode));
+ }
  if(p==='/api/profiles'&&post){
   const body=await readBody(req);
   if(body.id&&(body.id!==pid||!users.checkPin(pid,body.currentPin)))return fail(res,403,'Enter your current PIN.');
