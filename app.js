@@ -381,10 +381,15 @@ async function addonsSettings(){
    if(kind==='archive'){
     list=[];for(let pg=1;pg<=8;pg+=4){const rs=await Promise.all([0,1,2,3].map(i=>api('/api/stremio/fetch?url='+encodeURIComponent('https://api.github.com/repos/Stremio-Community/stremio-addons-list/issues?state=open&per_page=100&page='+(pg+i))).catch(()=>null)));let any=false;for(const arr of rs){if(!Array.isArray(arr))continue;if(arr.length)any=true;for(const it of arr){if(it.pull_request)continue;const mm=(it.body||'').match(/Addon Manifest URL[\\s\\S]{0,80}?(https?:\\/\\/[^\\s)<>"']+)/i);if(!mm)continue;const dm=(it.body||'').match(/Addon Description\\s*([\\s\\S]*?)(?:\\n###|$)/i);list.push({name:it.title||mm[1],description:dm?dm[1].trim():'',logo:'',url:mm[1],cfg:false})}}if(!any)break}loadedKind=kind;return
    }
-   const source=kind==='official'?'https://cdn.jsdelivr.net/gh/Stremio/stremio-official-addons@master/index.json':'https://v3-cinemeta.strem.io/addon_catalog/all/community.json';
-   const data=await api('/api/stremio/fetch?url='+encodeURIComponent(source));
+   const sources=kind==='official'
+    ? ['https://cdn.jsdelivr.net/gh/Stremio/stremio-official-addons@master/index.json','https://raw.githubusercontent.com/Stremio/stremio-official-addons/master/index.json']
+    : ['https://v3-cinemeta.strem.io/addon_catalog/all/community.json'];
+   let data=null,lastErr=null;
+   for(const source of sources){try{data=await api('/api/stremio/fetch?url='+encodeURIComponent(source));if(data)break}catch(err){lastErr=err}}
+   if(!data)throw(lastErr||Error('Stremio addon directory could not be loaded.'));
    const arr=Array.isArray(data)?data:(Array.isArray(data.addons)?data.addons:[]);
-   list=arr.map(x=>{const man=x.manifest||{},url=x.transportUrl||x.url||'';return {name:man.name||x.name||url,description:man.description||x.description||'',logo:man.logo||'',url,cfg:!!(man.behaviorHints?.configurationRequired||man.behaviorHints?.configurable),adult:!!man.behaviorHints?.adult}}).filter(x=>/^https?:\\/\\//i.test(x.url));
+   list=arr.map(x=>{const man=x.manifest||{},url=x.transportUrl||x.url||'';return {name:man.name||x.name||url,description:man.description||x.description||'',logo:man.logo||'',url,cfg:!!(man.behaviorHints?.configurationRequired||man.behaviorHints?.configurable),adult:!!man.behaviorHints?.adult}}).filter(x=>/^https?:\/\//i.test(x.url));
+   if(!list.length)throw Error('Stremio returned an empty '+kind+' addon directory.');
    loadedKind=kind;
   };
   const paint=async()=>{const box=$('#dl',m);try{await load();const f=list.filter(x=>(adult||!x.adult)&& (x.name+' '+x.description).toLowerCase().includes(q)).slice(0,60);box.innerHTML=f.map((x,i)=>'<div class="addon">'+(x.logo?'<img src="'+esc(x.logo)+'" alt="" referrerpolicy="no-referrer">':'<img alt="">')+'<div class="info"><div class="nm">'+esc(x.name)+'</div><div class="ds">'+esc(x.description.slice(0,180))+'</div></div><div class="stack">'+(x.cfg?'<button class="btn sm" data-cfg="'+i+'">Configure ↗</button>':'<button class="btn sm pri" data-add="'+i+'">Add</button>')+'</div></div>').join('')||'<div class="muted">No addons match.</div>';$$('[data-add]',box).forEach(b=>b.onclick=async()=>{const x=f[+b.dataset.add];try{await api('/api/stremio/addons',{body:{url:x.url}});b.textContent='✓ Installed';b.disabled=true;toast('Installed '+x.name)}catch(err){toast(err.message)}});$$('[data-cfg]',box).forEach(b=>b.onclick=()=>window.open(f[+b.dataset.cfg].url.replace(/\/manifest\.json(\?.*)?$/i,'/configure'),'_blank','noopener'))}catch(err){box.innerHTML='<div class="err">'+esc(err.message)+'</div>'}};
