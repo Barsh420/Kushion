@@ -1,7 +1,7 @@
 {
   "name": "kushion",
   "productName": "Kushion",
-  "version": "2.1.28",
+  "version": "2.1.29",
   "description": "Kushion: personal media library with internet Watch Parties.",
   "main": "desktop/main.js",
   "private": true,
