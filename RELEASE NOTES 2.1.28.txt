@@ -1,0 +1,5 @@
+Kushion 2.1.28 - Stay in the tray (Windows app)
+
+- Settings > Windows app > Keep running in the tray when closed. Off at first.
+- When it is on, closing the window hides Kushion next to the clock and pauses any video. Click the icon to open it, or right-click it and choose Quit Kushion.
+- A Watch Party link stays open while Kushion is in the tray.

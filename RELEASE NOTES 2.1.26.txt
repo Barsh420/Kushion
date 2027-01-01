@@ -1,0 +1,11 @@
+Kushion 2.1.26 - Player first, and videos no longer vanish when an ad is blocked
+
+- The spotlight banner is gone from Home, and the banner is gone from title pages, on Windows, Android and LG TV.
+- A movie or show now opens with the player at the top. Its name, server, season and a My List button are below it.
+- Full screen, No video? and the status text moved below the player too.
+- Windows app: fake "I'm not a robot" pages that try to make you paste a command into Windows are replaced by a warning, and player pages can no longer copy anything to the clipboard.
+- Where to watch and the TMDB link were part of that banner and are removed. Settings > Country is still used for search links and age ratings.
+- LG TV: press OK on the player to open it full screen. Back returns to the page.
+- Android and Windows: when a player tried to jump to an ad page, blocking it could replace the video with "Webpage not available" or an empty frame. The player now stays on the video.
+- LG TV: Transfer to my TV.bat installs Kushion on a TV with Developer Mode on. It needs only tools built into Windows 10 and 11.
+- The Android and LG TV versions are in the mobile folder. See mobile\README.md.

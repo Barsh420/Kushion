@@ -1,0 +1,17 @@
+{
+  "name": "kushion",
+  "productName": "Kushion",
+  "version": "2.1.28",
+  "description": "Kushion: personal media library with internet Watch Parties.",
+  "main": "desktop/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tools/self-check.js",
+    "installer": "node installer/build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

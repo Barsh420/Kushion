@@ -1,0 +1,19 @@
+Kushion 2.1.16 — Watch Party and timeline improvements
+
+- Added a guest-side “Enable synchronized playback” button so guests can make the required first user gesture before synchronized playback is attempted.
+- Watch Party now keeps a running shared position while the host is marked as playing, instead of freezing the clock at the last update.
+- The host app records playback positions reported by supported provider postMessage events and reuses the last known position when switching providers.
+- Kushion appends a best-effort startAt resume hint to provider URLs. VSEmbed documents startAt, playback progress events and player control messages; other providers may ignore the hint.
+- Guests joining mid-playback load at the host’s current shared position. VSEmbed guests can receive best-effort play/pause/seek updates and periodic drift correction.
+- Existing movie/TV selection, episode handling, provider URLs and Cloudflare tunnel routes are retained.
+
+Provider/ad limitations
+- Providers that do not expose playback progress cannot report an exact host timeline; their position can only be preserved from the last known event or a manually broadcast position.
+- Live remote player commands are only enabled for VSEmbed in this build. Other providers may need manual play/seek.
+- A full-screen advertisement rendered inside a cross-origin provider iframe cannot safely be hidden or removed by Kushion. Blocking popups by sandboxing the iframe could break playback, so this build does not apply that risky workaround. If an overlay covers the video, switch provider.
+
+Verification
+- Offline self-check passed.
+- JavaScript syntax checks passed for the edited app, Watch Party server module and guest page script.
+- ZIP integrity checked after packaging.
+- Live playback with two separate browsers and provider-served ads still requires user testing; it is not claimed as verified.

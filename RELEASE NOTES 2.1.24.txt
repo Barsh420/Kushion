@@ -1,0 +1,7 @@
+Kushion 2.1.24 - Watch Party tunnel fix
+
+- The installer now includes Cloudflare Tunnel (cloudflared 2026.12.2, Apache License 2.0). Nothing else needs installing for Watch Party.
+- The invite link is shown once the tunnel is connected, not before.
+- If the tunnel cannot start, Settings shows the real reason.
+- Watch Party works even if another copy of Kushion is using its usual port, or cloudflared is already set up on the PC for something else.
+- The invite link and guest list stay in Settings when you leave the page and come back.

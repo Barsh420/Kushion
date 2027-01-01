@@ -1,0 +1,14 @@
+Kushion 2.1.18 - Windows installer and Kushion's own name in Sound settings
+
+- Kushion-Setup-2.1.18-x64.exe installs Kushion as a Windows app for the current user. No administrator prompt.
+- Kushion opens in its own window instead of a browser tab. Windows now lists its sound as "Kushion", with its icon, in the Volume Mixer.
+- Kushion has its own section under Sound > Sounds > Program Events with two events: Kushion notification and Episode finished. Both start silent. Pick a .wav there and Kushion plays it.
+- Press Alt in the app for the Kushion menu: Volume mixer, Choose Kushion sounds, Import from an earlier Kushion folder, Open data folder, Install Cloudflare Tunnel.
+- The installed app keeps profiles and settings in %APPDATA%\Kushion. Updating or uninstalling keeps them unless you tick the box to delete them.
+- The data folder chosen under Settings > Storage is used by the installed app after a restart. The unzipped version still ignores that setting.
+- Pop-ups and downloads started by embedded players are blocked in the app window.
+- The previous installer script (Kushion.iss) could not be compiled and has been replaced by installer\Kushion.nsi and installer\build.js.
+
+Notes
+- Start Kushion.bat still works, but it uses your browser, so Windows shows the browser's name for that sound.
+- The installer is not code-signed, so Windows SmartScreen may show a warning.

@@ -1,0 +1,4 @@
+Kushion 2.1.22 - Home page order
+
+- Free films to watch now moved down on Home. It is now below the Movies and TV shows rows, just above All movies & TV shows.
+- The Free films page and its place in the top menu are unchanged.

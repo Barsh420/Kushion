@@ -1,0 +1,5 @@
+Kushion 2.1.19 - Installer fix
+
+- If a different app named Kushion was already installed in the same folder, Windows could open that app instead of this one. The installer now replaces it.
+- If another app named Kushion is installed somewhere else, the installer offers to remove it, so old shortcuts do not open the wrong one.
+- No changes to Kushion's pages, theme, logo or icon.

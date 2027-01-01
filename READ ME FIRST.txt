@@ -1,0 +1,88 @@
+Kushion 2.0.0 for Windows
+Your couch for movies, shows, free films and your own videos
+
+GET STARTED
+
+1. Extract the full Kushion folder to a new, writable location.
+2. Double-click Start Kushion.bat and leave its window open.
+3. The browser should open automatically. If needed, use Open Kushion in browser.bat or open http://localhost:8420.
+4. Follow the quick tour on Home. Choose ? or Settings > Replay tour at any time.
+5. Pick a poster. Free films and your own videos play in Kushion's player. For films and shows from TMDB, choose Where to watch.
+
+Windows x64 Node.js is included in runtime. Kushion runs its interface on this PC only. Internet access is needed for discovery, Where to watch and online videos. Profiles and preferences are kept on this PC. To quit, close the browser tab and press Ctrl+C in the launcher window. Stop Kushion.bat is a fallback.
+
+MOVING FROM HOMEREEL 2.0
+
+Stop HomeReel first and back it up. Extract Kushion to a fresh location. To keep your titles, profiles, lists, watched marks and preferences, copy the old data folder and config.json, if present, into the new Kushion folder before starting. Kushion reads HomeReel's data as it is. If you previously changed the port, Kushion uses the same port.
+
+The embedded web players from HomeReel are not part of Kushion. Their settings are ignored and dropped the next time you save settings. Catalogue titles now show Where to watch instead of a player. Positions saved with the old players are kept but no longer shown under Continue watching. You can still mark a film or an episode as watched.
+
+WHAT PLAYS IN KUSHION
+
+Free films: Creative Commons films and films from 1928 or earlier, streamed from the Internet Archive. Each film links to its source and licence.
+NASA and Prelinger Archives: search them on the Free films page. Results play in Kushion's player.
+My videos: videos on your own servers. Under My videos > My servers, add a folder address that shows a list of its files, such as a home media server with folder listing turned on. Kushion adds the .mp4, .m4v, .webm and .m3u8 files it finds, and checks again when you come back. A file at the same path on two servers becomes a mirror. You can also use Add video to enter a file path or stream links, one per line, in the form Name | https://address/video.m3u8.
+
+When a video has more than one server, Kushion tests each one and starts with the fastest. Turn off Switch if playback stalls to stay on one server. The speed test needs the server to allow cross-origin requests; a server that blocks it can still play. HLS (.m3u8) streams load the hls.js player from cdnjs.cloudflare.com when the browser cannot play HLS itself.
+
+Only add videos you own or have permission to stream.
+
+FIND SOMETHING TO WATCH
+
+Home includes Popular movies, Popular TV shows and a combined All movies & TV shows section. The collection starts with 24 movies and 16 shows. More titles load as you scroll, or you can use Load more. Open a show to fetch its seasons and episodes. An opened online title stays available to your profile for lists and watched marks. Listings change, and popular feeds can include unreleased titles.
+
+Press / or choose the search icon. Type two or more letters, a numeric TMDB ID or a TMDB title link. Online search checks TMDB. Provider search adds Cinemeta movie matches linked to IMDb and TVmaze series links. A shortcut opens Apple TV search for your country. Search also shows matching free films and your own videos.
+
+Choose Where to watch on a title to see streaming, rental and purchase services from JustWatch via TMDB. Follow the TMDB link for current offers. A service may need its own subscription or purchase. Set the country under Settings > Where to watch with its two-letter code, such as CA for Canada. It starts as NZ, as in HomeReel.
+
+Settings > Discovery & search lets you turn off automatic feeds and extra provider searches separately. Popular results refresh on a new visit after two hours. Search results are cached in memory for 15 minutes. You can add your own TMDB key or read token under Settings > TMDB access to use the API.
+
+Use Add title for a title that is missing from the catalogue. Paste the TMDB page or enter its numeric ID. For TV, use the series ID and choose the seasons and episodes. With a TMDB key you can also use Find on TMDB. Select Only show on my profile for private additions.
+
+CHECKS
+
+Check Kushion.bat runs offline tests in a temporary folder. It starts a small test copy of Kushion and does not touch your profiles.
+
+PRIVACY
+
+External sites receive your IP address and the titles, search terms, images or video addresses requested from them. Where to watch runs when you choose it. No TMDB key is needed for the default browsing path. Any key you save is in config.json. Keep your data and configuration private. Profile PINs only restrict access in the app.
+
+CREDITS
+
+This product uses the TMDB API but is not endorsed or certified by TMDB. The catalogue includes title metadata and artwork from https://www.themoviedb.org/. See catalog.json for starting title pages. Offer information comes from JustWatch via TMDB. Additional title search comes from Cinemeta and TVmaze (https://www.tvmaze.com/). TVmaze data is available under CC BY-SA at https://creativecommons.org/licenses/by-sa/4.0/. Free films come from the Internet Archive (https://archive.org/); online videos from the NASA Image and Video Library (https://images.nasa.gov/) and the Prelinger Archives. The Outfit font is under the SIL Open Font License, in public\fonts. The Node.js licence is in runtime.
+
+KUSHION 2.1 ADDITIONS
+
+Provider bridge: open a movie or show and use Provider player to select an external embedded player. The bridge supports Vidy, VSEmbed, VidFast, VidCore, VidNest and VidRock using the published URL formats found for those providers. VidUp and VidNext are included as experimental choices; their URL formats could not be independently verified and may need updating. External sites control their own availability, ads, playback and terms. Use only content you are authorized to watch.
+
+Storage & cache: Settings lets you choose an app data folder and a cache folder. Existing app data is copied to the new app data folder. Restart Kushion after changing either location. Clear cache removes cached TMDB metadata and in-memory discovery results; it does not remove profiles, watch history, lists or settings.
+
+Windows installer: run Kushion-Setup-2.1.28-x64.exe. Kushion then opens in its own window, and Windows shows it as Kushion in the Volume Mixer and under Sound > Sounds > Program Events. On first start it can import profiles from an unzipped Kushion folder. To rebuild the installer, install NSIS 3, then run Build Kushion Installer.bat. The installer source is in the installer folder.
+
+Compatibility note: this source archive does not contain a watch-party feature or watch-party service, so there was no existing watch-party implementation to preserve or extend. Existing profiles, theme, logo, icon, catalogue, lists and local playback features are retained.
+
+
+KUSHION 2.1.1 - EPISODE PLAYER UPDATE
+- TV shows now have season and episode selectors in the provider player.
+- Changing provider, season, or episode loads the selected embedded player automatically.
+- Selecting an episode from the existing Episodes list loads that episode; watched episodes remain replayable and keep their checkmark.
+- Automatic watched marking listens for standard playback-ended postMessage events from the supported provider domains. Providers that do not expose a completion event cannot be detected by a cross-origin embedded player, so those providers may not auto-mark watched.
+
+
+KUSHION 2.1.4 - PLAYER-FIRST PLAYBACK LAYOUT
+- Moved provider and season selection below the embedded player.
+- The episode grid now lives alongside those controls and is the episode selector.
+- Selecting a season loads its first episode automatically.
+- Selecting an episode or changing provider automatically loads the matching stream.
+- Watched checkmarks remain visible, and watched episodes can be selected again to replay.
+- Added request sequencing so slower provider responses cannot replace a newer selection.
+
+
+WATCH PARTY (2.1.11)
+1. The installed app includes Cloudflare Tunnel. Only the unzipped version needs Install Cloudflare Tunnel.bat, run once from the same folder (requires internet access).
+2. Start Kushion and open Settings > Watch Party.
+3. Enter a party title and choose Start Watch Party.
+4. Share the generated HTTPS invite link with friends.
+5. Keep Kushion and this PC running until everyone leaves. Stop the public link when finished.
+
+Watch Party currently provides private invite links, guest joining, participant presence, host-only play/pause/seek state, and host transfer. Actual embedded-player synchronization is provider-dependent and is not yet guaranteed. Cloudflare Quick Tunnel URLs are temporary and change when restarted.

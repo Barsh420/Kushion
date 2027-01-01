@@ -1,0 +1,14 @@
+Kushion 2.1.17 — VSEmbed-first Watch Party fallback
+
+- VSEmbed is now the default provider in the title player.
+- Starting a Watch Party while viewing a title switches the host to VSEmbed first, preserving the last locally known position.
+- Added a clear provider status message and a manual “No video? Switch to VSEmbed” fallback for providers whose full-screen ads cover the player.
+- Provider iframe load is explicitly not treated as proof that a video is playable; cross-origin player contents cannot be inspected reliably.
+- Switching providers saves the last known timeline position before loading the replacement provider.
+- Existing VSEmbed guest activation and host Play/Pause/seek synchronization are retained.
+- Other providers remain available for manual testing and fallback, but their live remote controls are not claimed.
+
+Limitations
+- Kushion cannot reliably detect or remove ads rendered inside cross-origin provider iframes. The fallback is user-triggered because a loaded iframe does not prove that video is visible or playing.
+- Resume on other providers remains best-effort and depends on provider support for startAt or progress events.
+- Live two-browser playback and provider-served ad behavior require user testing; no such live test is claimed.

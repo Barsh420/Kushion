@@ -1,0 +1,4 @@
+Kushion 2.1.27 - Row arrows fixed
+
+- The left and right arrows on Home rows scroll again. They stopped working in 2.1.26.
+- The self-check now fails if any button has no code behind it.

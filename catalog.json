@@ -1,0 +1,1039 @@
+[
+  {
+    "tmdbId": 693134,
+    "title": "Dune: Part Two",
+    "section": "movies",
+    "year": 2024,
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "runtime": "2h 47m",
+    "score": "81",
+    "source": "https://www.themoviedb.org/movie/693134-dune-part-two",
+    "overview": "On the desert planet Arrakis, Paul Atreides must choose between a future with Chani and a war that could engulf the galaxy.",
+    "poster": "/images/p693134.jpg",
+    "backdrop": "/images/b693134.jpg"
+  },
+  {
+    "tmdbId": 414906,
+    "title": "The Batman",
+    "section": "movies",
+    "year": 2022,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": "2h 57m",
+    "score": "77",
+    "source": "https://www.themoviedb.org/movie/414906-the-batman",
+    "overview": "A trail of riddles leads Batman through Gotham’s criminal underworld and deep into his own family’s past.",
+    "poster": "/images/p414906.jpg",
+    "backdrop": "/images/b414906.jpg"
+  },
+  {
+    "tmdbId": 569094,
+    "title": "Spider-Man: Across the Spider-Verse",
+    "section": "movies",
+    "year": 2023,
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "2h 20m",
+    "score": "83",
+    "source": "https://www.themoviedb.org/movie/569094-spider-man-across-the-spider-verse",
+    "overview": "Miles Morales discovers a network of Spider-People who disagree about what makes a hero.",
+    "poster": "/images/p569094.jpg",
+    "backdrop": "/images/b569094.jpg"
+  },
+  {
+    "tmdbId": 157336,
+    "title": "Interstellar",
+    "section": "movies",
+    "year": 2014,
+    "genres": [
+      "Adventure",
+      "Drama",
+      "Science Fiction"
+    ],
+    "runtime": "2h 49m",
+    "score": "85",
+    "source": "https://www.themoviedb.org/movie/157336-interstellar",
+    "overview": "A pilot leaves his children behind to search for a new home for humanity beyond a distant wormhole.",
+    "poster": "/images/p157336.jpg",
+    "backdrop": "/images/b157336.jpg"
+  },
+  {
+    "tmdbId": 156022,
+    "title": "The Equalizer",
+    "section": "movies",
+    "year": 2014,
+    "genres": [
+      "Thriller",
+      "Action",
+      "Crime"
+    ],
+    "runtime": "2h 12m",
+    "score": "73",
+    "source": "https://www.themoviedb.org/movie/156022-the-equalizer",
+    "overview": "A quiet Boston worker puts his former skills to use when a friend falls into danger.",
+    "poster": "/images/p156022.jpg",
+    "backdrop": "/images/b156022.jpg"
+  },
+  {
+    "tmdbId": 76341,
+    "title": "Mad Max: Fury Road",
+    "section": "movies",
+    "year": 2015,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Science Fiction"
+    ],
+    "runtime": "2h 1m",
+    "score": "76",
+    "source": "https://www.themoviedb.org/movie/76341-mad-max-fury-road",
+    "overview": "In a desert ruled by a tyrant, Max joins Furiosa on a race for freedom in a stolen war rig.",
+    "poster": "/images/p76341.jpg",
+    "backdrop": "/images/b76341.jpg"
+  },
+  {
+    "tmdbId": 872585,
+    "title": "Oppenheimer",
+    "section": "movies",
+    "year": 2023,
+    "genres": [
+      "Drama",
+      "History",
+      "War"
+    ],
+    "runtime": "3h 1m",
+    "score": "80",
+    "source": "https://www.themoviedb.org/movie/872585-oppenheimer",
+    "overview": "A scientist leads a secret wartime project and later faces a deeply personal reckoning.",
+    "poster": "/images/p872585.jpg",
+    "backdrop": "/images/b872585.jpg"
+  },
+  {
+    "tmdbId": 361743,
+    "title": "Top Gun: Maverick",
+    "section": "movies",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "runtime": "2h 11m",
+    "score": "81",
+    "source": "https://www.themoviedb.org/movie/361743-top-gun-maverick",
+    "overview": "Maverick returns to the flight school that made him to train a team for a nearly impossible mission.",
+    "poster": "/images/p361743.jpg",
+    "backdrop": "/images/b361743.jpg"
+  },
+  {
+    "tmdbId": 496243,
+    "title": "Parasite",
+    "section": "movies",
+    "year": 2019,
+    "genres": [
+      "Comedy",
+      "Thriller",
+      "Drama"
+    ],
+    "runtime": "2h 13m",
+    "score": "85",
+    "source": "https://www.themoviedb.org/movie/496243-parasite",
+    "overview": "A family’s new jobs in a wealthy household lead to a discovery below the stairs.",
+    "poster": "/images/p496243.jpg",
+    "backdrop": "/images/b496243.jpg"
+  },
+  {
+    "tmdbId": 603,
+    "title": "The Matrix",
+    "section": "movies",
+    "year": 1999,
+    "genres": [
+      "Action",
+      "Science Fiction"
+    ],
+    "runtime": "2h 16m",
+    "score": "83",
+    "source": "https://www.themoviedb.org/movie/603-the-matrix",
+    "overview": "A computer programmer follows a stranger into a world hidden beneath ordinary life.",
+    "poster": "/images/p603.jpg",
+    "backdrop": "/images/b603.jpg"
+  },
+  {
+    "tmdbId": 545609,
+    "title": "Extraction",
+    "section": "movies",
+    "year": 2020,
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "runtime": "1h 56m",
+    "score": "73",
+    "source": "https://www.themoviedb.org/movie/545609-extraction",
+    "overview": "A rescue specialist heads to Dhaka to bring a kidnapped boy home.",
+    "poster": "/images/p545609.jpg",
+    "backdrop": "/images/b545609.jpg"
+  },
+  {
+    "tmdbId": 129,
+    "title": "Spirited Away",
+    "section": "movies",
+    "year": 2001,
+    "genres": [
+      "Animation",
+      "Family",
+      "Fantasy"
+    ],
+    "runtime": "2h 5m",
+    "score": "85",
+    "source": "https://www.themoviedb.org/movie/129-sen-to-chihiro-no-kamikakushi",
+    "overview": "A girl stranded in the spirit world takes a job at a bathhouse to save her parents.",
+    "poster": "/images/p129.jpg",
+    "backdrop": "/images/b129.jpg"
+  },
+  {
+    "tmdbId": 807,
+    "title": "Se7en",
+    "section": "movies",
+    "year": 1995,
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Thriller"
+    ],
+    "runtime": "2h 7m",
+    "score": "84",
+    "source": "https://www.themoviedb.org/movie/807-se7en",
+    "overview": "Two detectives follow a killer who uses the seven deadly sins as a blueprint.",
+    "poster": "/images/p807.jpg",
+    "backdrop": "/images/b807.jpg"
+  },
+  {
+    "tmdbId": 299536,
+    "title": "Avengers: Infinity War",
+    "section": "movies",
+    "year": 2018,
+    "genres": [
+      "Adventure",
+      "Action",
+      "Science Fiction"
+    ],
+    "runtime": "2h 29m",
+    "score": "82",
+    "source": "https://www.themoviedb.org/movie/299536-avengers-infinity-war",
+    "overview": "Heroes across the universe unite to stop Thanos from assembling the Infinity Stones.",
+    "poster": "/images/p299536.jpg",
+    "backdrop": "/images/b299536.jpg"
+  },
+  {
+    "tmdbId": 286217,
+    "title": "The Martian",
+    "section": "movies",
+    "year": 2015,
+    "genres": [
+      "Science Fiction",
+      "Drama",
+      "Adventure"
+    ],
+    "runtime": "2h 21m",
+    "score": "77",
+    "source": "https://www.themoviedb.org/movie/286217-the-martian",
+    "overview": "An astronaut stranded on Mars has science, a few potatoes and a long wait for rescue.",
+    "poster": "/images/p286217.jpg",
+    "backdrop": "/images/b286217.jpg"
+  },
+  {
+    "tmdbId": 680,
+    "title": "Pulp Fiction",
+    "section": "movies",
+    "year": 1994,
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Comedy"
+    ],
+    "runtime": "2h 34m",
+    "score": "85",
+    "source": "https://www.themoviedb.org/movie/680-pulp-fiction",
+    "overview": "A boxer, two hitmen and a diner robbery collide in a tangled collection of Los Angeles stories.",
+    "poster": "/images/p680.jpg",
+    "backdrop": "/images/b680.jpg"
+  },
+  {
+    "tmdbId": 10681,
+    "title": "WALL·E",
+    "section": "movies",
+    "year": 2008,
+    "genres": [
+      "Animation",
+      "Family",
+      "Science Fiction"
+    ],
+    "runtime": "1h 38m",
+    "score": "81",
+    "source": "https://www.themoviedb.org/movie/10681-wall-e",
+    "overview": "A little robot cleaning up an empty Earth meets a visitor searching for signs of life.",
+    "poster": "/images/p10681.jpg",
+    "backdrop": "/images/b10681.jpg"
+  },
+  {
+    "tmdbId": 27205,
+    "title": "Inception",
+    "section": "movies",
+    "year": 2010,
+    "genres": [
+      "Action",
+      "Science Fiction",
+      "Crime"
+    ],
+    "runtime": "2h 28m",
+    "score": "84",
+    "source": "https://www.themoviedb.org/movie/27205-inception",
+    "overview": "A specialist in stealing secrets from dreams gets a new assignment that turns his trade upside down.",
+    "poster": "/images/p27205.jpg",
+    "backdrop": "/images/b27205.jpg"
+  },
+  {
+    "tmdbId": 324857,
+    "title": "Spider-Man: Into the Spider-Verse",
+    "section": "movies",
+    "year": 2018,
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "1h 57m",
+    "score": "84",
+    "source": "https://www.themoviedb.org/movie/324857-spider-man-into-the-spider-verse",
+    "overview": "A teenager in Brooklyn has to find his own way to wear the mask when worlds collide.",
+    "poster": "/images/p324857.jpg",
+    "backdrop": "/images/b324857.jpg"
+  },
+  {
+    "tmdbId": 155,
+    "title": "The Dark Knight",
+    "section": "movies",
+    "year": 2008,
+    "genres": [
+      "Action",
+      "Thriller",
+      "Crime"
+    ],
+    "runtime": "2h 32m",
+    "score": "85",
+    "source": "https://www.themoviedb.org/movie/155-the-dark-knight",
+    "overview": "An agent of chaos forces Gotham’s protector to decide how far he will go to save the city.",
+    "poster": "/images/p155.jpg",
+    "backdrop": "/images/b155.jpg"
+  },
+  {
+    "tmdbId": 19995,
+    "title": "Avatar",
+    "section": "movies",
+    "year": 2009,
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "2h 42m",
+    "score": "76",
+    "source": "https://www.themoviedb.org/movie/19995-avatar",
+    "overview": "A former Marine on a distant moon begins to question the mission that brought him there.",
+    "poster": "/images/p19995.jpg",
+    "backdrop": "/images/b19995.jpg"
+  },
+  {
+    "tmdbId": 438631,
+    "title": "Dune",
+    "section": "movies",
+    "year": 2021,
+    "genres": [
+      "Science Fiction",
+      "Adventure"
+    ],
+    "runtime": "2h 35m",
+    "score": "78",
+    "source": "https://www.themoviedb.org/movie/438631-dune",
+    "overview": "A young heir arrives on a desert world whose most valuable resource makes his family a target.",
+    "poster": "/images/p438631.jpg",
+    "backdrop": "/images/b438631.jpg"
+  },
+  {
+    "tmdbId": 49026,
+    "title": "The Dark Knight Rises",
+    "section": "movies",
+    "year": 2012,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "runtime": "2h 45m",
+    "score": "78",
+    "source": "https://www.themoviedb.org/movie/49026-the-dark-knight-rises",
+    "overview": "A new enemy brings Bruce Wayne back to a city that has spent years trying to forget him.",
+    "poster": "/images/p49026.jpg",
+    "backdrop": "/images/b49026.jpg"
+  },
+  {
+    "tmdbId": 24428,
+    "title": "The Avengers",
+    "section": "movies",
+    "year": 2012,
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Adventure"
+    ],
+    "runtime": "2h 23m",
+    "score": "81",
+    "source": "https://www.themoviedb.org/movie/24428-the-avengers",
+    "overview": "A group of unlikely allies must learn to fight together as an invasion reaches New York.",
+    "poster": "/images/p24428.jpg",
+    "backdrop": "/images/b24428.jpg"
+  },
+  {
+    "tmdbId": 127529,
+    "title": "Bloodhounds",
+    "section": "tv",
+    "year": 2023,
+    "genres": [
+      "Drama",
+      "Action & Adventure",
+      "Crime"
+    ],
+    "runtime": "",
+    "score": "85",
+    "source": "https://www.themoviedb.org/tv/127529-bloodhounds",
+    "overview": "Two young boxers take on a ruthless loan shark in Seoul when a family debt turns dangerous.",
+    "poster": "/images/p127529.jpg",
+    "backdrop": "/images/b127529.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 7
+      }
+    ]
+  },
+  {
+    "tmdbId": 1396,
+    "title": "Breaking Bad",
+    "section": "tv",
+    "year": 2008,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "runtime": "",
+    "score": "90",
+    "source": "https://www.themoviedb.org/tv/1396-breaking-bad",
+    "overview": "A chemistry teacher teams up with a former student and discovers how easily one compromise leads to another.",
+    "poster": "/images/p1396.jpg",
+    "backdrop": "/images/b1396.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 7
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 13
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 13
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 13
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 16
+      }
+    ]
+  },
+  {
+    "tmdbId": 94605,
+    "title": "Arcane",
+    "section": "tv",
+    "year": 2021,
+    "genres": [
+      "Animation",
+      "Action & Adventure",
+      "Sci-Fi & Fantasy"
+    ],
+    "runtime": "",
+    "score": "87",
+    "source": "https://www.themoviedb.org/tv/94605-arcane",
+    "overview": "Two sisters on opposite sides of a divided city are caught in a struggle over a new technology.",
+    "poster": "/images/p94605.jpg",
+    "backdrop": "/images/b94605.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 9
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 9
+      }
+    ]
+  },
+  {
+    "tmdbId": 100088,
+    "title": "The Last of Us",
+    "section": "tv",
+    "year": 2023,
+    "genres": [
+      "Drama"
+    ],
+    "runtime": "",
+    "score": "84",
+    "source": "https://www.themoviedb.org/tv/100088-the-last-of-us",
+    "overview": "A smuggler escorts a teenager across a ruined country, and a delivery job becomes a fight for their future.",
+    "poster": "/images/p100088.jpg",
+    "backdrop": "/images/b100088.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 9
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 7
+      }
+    ]
+  },
+  {
+    "tmdbId": 66732,
+    "title": "Stranger Things",
+    "section": "tv",
+    "year": 2016,
+    "genres": [
+      "Action & Adventure",
+      "Mystery",
+      "Sci-Fi & Fantasy"
+    ],
+    "runtime": "",
+    "score": "85",
+    "source": "https://www.themoviedb.org/tv/66732-stranger-things",
+    "overview": "A boy disappears in a small Indiana town, leaving his friends to unravel a mystery that crosses worlds.",
+    "poster": "/images/p66732.jpg",
+    "backdrop": "/images/b66732.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 9
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 9
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 8
+      }
+    ]
+  },
+  {
+    "tmdbId": 60574,
+    "title": "Peaky Blinders",
+    "section": "tv",
+    "year": 2013,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "runtime": "",
+    "score": "85",
+    "source": "https://www.themoviedb.org/tv/60574-peaky-blinders",
+    "overview": "A Birmingham family builds an empire on the streets of postwar England.",
+    "poster": "/images/p60574.jpg",
+    "backdrop": "/images/b60574.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 6,
+        "first": 1,
+        "last": 6
+      }
+    ]
+  },
+  {
+    "tmdbId": 93405,
+    "title": "Squid Game",
+    "section": "tv",
+    "year": 2021,
+    "genres": [
+      "Action & Adventure",
+      "Mystery",
+      "Drama"
+    ],
+    "runtime": "",
+    "score": "78",
+    "source": "https://www.themoviedb.org/tv/93405-squid-game",
+    "overview": "Hundreds of contestants in debt enter a competition where childhood games have deadly stakes.",
+    "poster": "/images/p93405.jpg",
+    "backdrop": "/images/b93405.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 9
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 7
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 6
+      }
+    ]
+  },
+  {
+    "tmdbId": 87108,
+    "title": "Chernobyl",
+    "section": "tv",
+    "year": 2019,
+    "genres": [
+      "Drama"
+    ],
+    "runtime": "",
+    "score": "87",
+    "source": "https://www.themoviedb.org/tv/87108-chernobyl",
+    "overview": "Scientists and workers race to contain the consequences of a nuclear disaster in 1986.",
+    "poster": "/images/p87108.jpg",
+    "backdrop": "/images/b87108.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 5
+      }
+    ]
+  },
+  {
+    "tmdbId": 70523,
+    "title": "Dark",
+    "section": "tv",
+    "year": 2017,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "runtime": "",
+    "score": "84",
+    "source": "https://www.themoviedb.org/tv/70523-dark",
+    "overview": "The disappearance of two children reveals a web connecting four families across generations.",
+    "poster": "/images/p70523.jpg",
+    "backdrop": "/images/b70523.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 8
+      }
+    ]
+  },
+  {
+    "tmdbId": 1399,
+    "title": "Game of Thrones",
+    "section": "tv",
+    "year": 2011,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Action & Adventure"
+    ],
+    "runtime": "",
+    "score": "85",
+    "source": "https://www.themoviedb.org/tv/1399-game-of-thrones",
+    "overview": "Rival houses vie for a throne while an old threat gathers beyond the northern wall.",
+    "poster": "/images/p1399.jpg",
+    "backdrop": "/images/b1399.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 6,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 7,
+        "first": 1,
+        "last": 7
+      },
+      {
+        "season": 8,
+        "first": 1,
+        "last": 6
+      }
+    ]
+  },
+  {
+    "tmdbId": 60625,
+    "title": "Rick and Morty",
+    "section": "tv",
+    "year": 2013,
+    "genres": [
+      "Animation",
+      "Comedy",
+      "Sci-Fi & Fantasy"
+    ],
+    "runtime": "",
+    "score": "87",
+    "source": "https://www.themoviedb.org/tv/60625-rick-and-morty",
+    "overview": "A scientist takes his grandson along on reckless adventures across dimensions.",
+    "poster": "/images/p60625.jpg",
+    "backdrop": "/images/b60625.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 11
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 6,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 7,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 8,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 9,
+        "first": 1,
+        "last": 10
+      }
+    ]
+  },
+  {
+    "tmdbId": 63174,
+    "title": "Lucifer",
+    "section": "tv",
+    "year": 2016,
+    "genres": [
+      "Crime",
+      "Sci-Fi & Fantasy"
+    ],
+    "runtime": "",
+    "score": "84",
+    "source": "https://www.themoviedb.org/tv/63174-lucifer",
+    "overview": "The owner of a Los Angeles nightclub has an unusual talent for solving crimes and a secret past.",
+    "poster": "/images/p63174.jpg",
+    "backdrop": "/images/b63174.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 13
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 18
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 26
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 16
+      },
+      {
+        "season": 6,
+        "first": 1,
+        "last": 10
+      }
+    ]
+  },
+  {
+    "tmdbId": 67744,
+    "title": "MINDHUNTER",
+    "section": "tv",
+    "year": 2017,
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "runtime": "",
+    "score": "82",
+    "source": "https://www.themoviedb.org/tv/67744-mindhunter",
+    "overview": "Two FBI agents interview imprisoned killers to understand what drives them.",
+    "poster": "/images/p67744.jpg",
+    "backdrop": "/images/b67744.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 10
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 9
+      }
+    ]
+  },
+  {
+    "tmdbId": 76479,
+    "title": "The Boys",
+    "section": "tv",
+    "year": 2019,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Action & Adventure"
+    ],
+    "runtime": "",
+    "score": "84",
+    "source": "https://www.themoviedb.org/tv/76479-the-boys",
+    "overview": "A small group pushes back against celebrity superheroes who abuse their power.",
+    "poster": "/images/p76479.jpg",
+    "backdrop": "/images/b76479.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 8
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 8
+      }
+    ]
+  },
+  {
+    "tmdbId": 84958,
+    "title": "Loki",
+    "section": "tv",
+    "year": 2021,
+    "genres": [
+      "Drama",
+      "Sci-Fi & Fantasy"
+    ],
+    "runtime": "",
+    "score": "82",
+    "source": "https://www.themoviedb.org/tv/84958-loki",
+    "overview": "A fugitive god of mischief is recruited to solve a mystery that threatens the timeline.",
+    "poster": "/images/p84958.jpg",
+    "backdrop": "/images/b84958.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 6
+      }
+    ]
+  },
+  {
+    "tmdbId": 42009,
+    "title": "Black Mirror",
+    "section": "tv",
+    "year": 2011,
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama",
+      "Mystery"
+    ],
+    "runtime": "",
+    "score": "83",
+    "source": "https://www.themoviedb.org/tv/42009-black-mirror",
+    "overview": "Standalone stories explore the strange consequences of everyday technology.",
+    "poster": "/images/p42009.jpg",
+    "backdrop": "/images/b42009.jpg",
+    "ranges": [
+      {
+        "season": 1,
+        "first": 1,
+        "last": 3
+      },
+      {
+        "season": 2,
+        "first": 1,
+        "last": 4
+      },
+      {
+        "season": 3,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 4,
+        "first": 1,
+        "last": 6
+      },
+      {
+        "season": 5,
+        "first": 1,
+        "last": 3
+      },
+      {
+        "season": 6,
+        "first": 1,
+        "last": 5
+      },
+      {
+        "season": 7,
+        "first": 1,
+        "last": 6
+      }
+    ]
+  }
+]

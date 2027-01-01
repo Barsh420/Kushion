@@ -1,0 +1,9 @@
+Kushion 2.1.23 - Extensions tab, mini player, fullscreen fix, cache limit
+
+- Settings > Extensions turns each ad blocker on or off: HotBox Built-in Ad-block, uBlock Origin + filters and AdGuard. Pie Adblock is listed but does not work in this app.
+- The blockers that are on show in the top bar, between search and help. Click the badge to open the Extensions tab.
+- Mini player: a playing video moves to the corner when you leave its page and keeps playing. Use its buttons to return to the full player or close it.
+- Opening another title while the mini player is on does not interrupt it. Choose Play this instead to switch.
+- Fullscreen: servers that redirect to another site were refused fullscreen. Fixed. A Full screen button above the player works even when a server's own button does not. Esc exits.
+- Cache: cleared automatically when it passes 2 GB. Settings > Storage & cache shows the size and the on/off switch. Profiles, lists, settings and sign-ins are kept.
+- Starting a Watch Party from Settings while a title plays in the mini player switches it to the Watch Party server.

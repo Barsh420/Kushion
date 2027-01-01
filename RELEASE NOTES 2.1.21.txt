@@ -1,0 +1,7 @@
+Kushion 2.1.21 - Preferred servers
+
+- Settings > Preferred servers has two choices: Main server and Watch Party server. Both start on VSEmbed, as before.
+- Titles open with the main server. While a Watch Party you started is running, they open with the Watch Party server.
+- Starting a Watch Party while a title is playing switches to the Watch Party server instead of always VSEmbed.
+- You can still switch server under the player at any time.
+- Only VSEmbed supports the host's live play, pause and seek controls for guests.

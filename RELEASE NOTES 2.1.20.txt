@@ -1,0 +1,11 @@
+Kushion 2.1.20 - Ad blocker and overlay remover (installed app only)
+
+- Ads inside embedded players are blocked. Choose the filters under the Kushion menu (press Alt) > Ad blocker:
+  Built-in (EasyList and EasyPrivacy), uBlock Origin filters, AdGuard filters, or Off. The page reloads when you change it.
+- These are the published filter lists run by Kushion's own blocker, not the browser extensions. Lists refresh every 3 days.
+- Kushion menu > Remove an overlay, or Ctrl+Shift+X: click an overlay that covers the player to remove it. Esc stops. The video itself cannot be removed this way.
+- Includes the 2.1.19 installer fix for another app named Kushion.
+
+Notes
+- No blocker catches everything, and a player may refuse to run while ads are blocked. Try another provider, try another filter set, or turn the ad blocker off.
+- Credits and licences for the blocker and filter lists are in desktop\adblock\CREDITS.txt.
