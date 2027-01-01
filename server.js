@@ -103,7 +103,7 @@ async function api(req,res,url){
    return ok(res,{ok:true,removed,addons:prof.addons});
  }
  if(p==='/api/stremio/fetch'&&get){
-   const target=stremio.normalizeUrl(url.searchParams.get('url')||'');
+   const target=stremio.normalizeFetchUrl(url.searchParams.get('url')||'');
    return ok(res,await stremio.fetchJson(target));
  }
  if(p==='/api/torrentio/streams'&&get){
