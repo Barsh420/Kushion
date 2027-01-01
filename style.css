@@ -334,3 +334,5 @@ nav a[aria-current]{color:var(--green)}nav a[aria-current]:after{background:var(
 .tchips{display:flex;flex-wrap:wrap;gap:8px}.tchip{background:#1a0f2e;border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;line-height:1.15;white-space:nowrap}
 .tchip.on{background:var(--purple);border-color:var(--purple);color:#fff}
 .tlang{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px}.tlang .chk{color:var(--txt)}
+
+.tchip.red{background:var(--purple);border-color:var(--purple);color:#fff}
