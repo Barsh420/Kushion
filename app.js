@@ -164,7 +164,7 @@ async function loadTorrentio(t,season,episode,wantDebrid){
  if(status)status.textContent='Searching TorrentIO'+(wantDebrid?'*':'')+'…';
  box.innerHTML='<p class="muted">Searching TorrentIO for playable sources…</p>';
  try{
-  const qs=new URLSearchParams({kind:t.section,title:t.title,year:t.year||'',season:String(season),episode:String(episode)});
+  const qs=new URLSearchParams({kind:t.section,tmdbId:String(t.tmdbId||''),title:t.title,year:t.year||'',season:String(season),episode:String(episode)});
   const data=await api('/api/torrentio/streams?'+qs);
   if(request!==embedSeq||!box.isConnected)return;
   let streams=(data.streams||[]).filter(s=>s&&(/^(https?:\/\/)/i.test(s.url||'')||s.infoHash||s.magnet));
