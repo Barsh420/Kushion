@@ -663,7 +663,7 @@ async function settingsDialog() {
     abbox.innerHTML = '<div class="stack">' + info.items.map(b => `
       <label class="chk" style="align-items:flex-start;gap:10px">
         <input type="checkbox" data-ab="${esc(b.id)}" ${b.on ? 'checked' : ''}>
-        <span><b>${esc(b.name)}</b> <span class="muted">(${esc(b.status)})</span><br><span class="muted" style="font-size:13px">${esc(b.about)}</span></span>
+        <span><b>${esc(b.name)}</b> <span class="ab-status ${b.works ? 'working' : 'not-working'}">${esc(b.status)}</span><br><span class="muted" style="font-size:13px">${esc(b.about)}</span></span>
       </label>`).join('') + '</div>';
     $$('[data-ab]', abbox).forEach(i => i.onchange = async () => {
       const selected = $$('[data-ab]:checked', abbox).map(x => x.dataset.ab);
