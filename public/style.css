@@ -130,16 +130,6 @@ h3{margin:0 0 8px}
 .provider-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;color:#ddd;background:#150a26eF;border:1px solid var(--g);border-radius:14px;padding:16px 20px;min-width:220px}
 .provider-loading.hide{display:none}
 
-/* Kushion controls layered over supported provider videos. The guest page remains untouched when it does not expose a top-level video element. */
-.provider-controls{position:absolute;left:18px;right:18px;bottom:18px;z-index:8;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ffffff22;border-radius:14px;background:#0a0610d9;backdrop-filter:blur(10px);box-shadow:0 8px 35px #000b;opacity:.92}
-.provider-controls .provider-time{font-size:12px;color:#ddd;min-width:82px;text-align:center;font-variant-numeric:tabular-nums}
-.provider-controls input[type=range]{appearance:none;-webkit-appearance:none;height:6px;border-radius:999px;border:1px solid var(--g);outline:none;background:linear-gradient(90deg,#8f43d8 0%,#8f43d8 var(--pct,0%),#5c5c5c var(--pct,0%),#5c5c5c 100%);box-shadow:0 0 5px color-mix(in srgb,var(--g) 25%,transparent);cursor:pointer}
-.provider-controls input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--g);border:2px solid #09030f;box-shadow:0 0 0 1px var(--g)}
-.provider-controls input[type=range].held{box-shadow:0 0 6px var(--g),0 0 18px color-mix(in srgb,var(--g) 65%,transparent)}
-.provider-seek{flex:1;min-width:120px}
-.provider-vol{width:105px}
-.provider-controls .btn{min-width:38px}
-
 
 .nwait{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#ddd;width:min(560px,90%)}.nwait.hide{display:none}
 .pnote{position:absolute;right:18px;top:64px;background:#150a26f2;border:1px solid var(--g);border-radius:14px;padding:14px 16px;width:min(380px,90%);z-index:5;box-shadow:0 10px 40px #000a}
@@ -207,10 +197,3 @@ h3{margin:0 0 8px}
 .ab-status.working{color:var(--g)}
 .ab-status.not-working{color:#555;opacity:.9}
 
-/* Kushion provider next-episode control */
-.provider-player #provider-next{background:#7b2fc9;color:#fff;border:1px solid #7b2fc9;box-shadow:0 0 0 transparent;transition:box-shadow .15s ease,border-color .15s ease,transform .08s ease}
-.provider-player #provider-next::first-letter{color:var(--g)}
-.provider-player #provider-next:hover{background:#8f43d8;color:#fff}
-.provider-player #provider-next:active,.provider-player #provider-next:focus-visible{border-color:var(--g);box-shadow:0 0 6px var(--g),0 0 16px color-mix(in srgb,var(--g) 55%,transparent);outline:none}
-
-.provider-player #provider-next .provider-next-icon{color:var(--g);font-size:.9em;margin-right:4px;text-shadow:0 0 5px color-mix(in srgb,var(--g) 55%,transparent)}
