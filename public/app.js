@@ -573,21 +573,40 @@ const NATIVE_PROVIDERS=[
 {id:'vidrock',name:'VidRock',movie:id=>'https://vidrock.to/movie/'+id,tv:(id,s,e)=>'https://vidrock.to/tv/'+id+'/'+s+'/'+e}
 ];
 function nativeUrl(id,ctx){const p=NATIVE_PROVIDERS.find(x=>x.id===id);if(!p)throw Error('Unknown provider');return ctx.type==='series'||ctx.type==='tv'?p.tv(ctx.id,ctx.season||1,ctx.episode||1):p.movie(ctx.id)}
-function nativePanel(ctx){const opts=NATIVE_PROVIDERS.map((p,i)=>'<option value="'+p.id+'"'+(i===0?' selected':'')+'>'+esc(p.name)+'</option>').join('');return '<section class="native-panel"><div class="sg">Kushion server providers</div><div class="native-row"><select id="native-provider">'+opts+'</select><button class="btn pri sm" id="native-play">▶ Play selected server</button></div><div class="muted native-note">Default playback starts with the first Kushion server. RD+ / TorrentIO results stay above.</div></section>}
+function qualityRank(s){
+  const t=String(s.name||'')+' '+String(s.title||s.description||'');
+  const m=t.match(/(?:^|\\s)(2160p|4k|1440p|1080p|720p|576p|480p|360p)(?:\\s|$)/i);
+  if(!m)return 0;
+  return ({'2160p':600,'4k':600,'1440p':500,'1080p':400,'720p':300,'576p':250,'480p':200,'360p':100})[m[1].toLowerCase()]||0;
+}
+function nativeResults(ctx,box){
+  const rows=NATIVE_PROVIDERS.map(p=>{
+    const u=nativeUrl(p.id,ctx);
+    const i=box._streams.push({native:true,url:u,name:p.name})-1;
+    return `<button class="stream native-stream" data-si="${i}"><span class="sn">▶ ${esc(p.name)}</span><span class="st">Kushion Server · Direct playback</span><span class="go">Play</span></button>`;
+  }).join('');
+  return `<div class="sg">Kushion Servers</div><div class="streams native-streams">${rows}</div>`;
+}
 async function streamsFor(ctx, box) {
   const as = addons().filter(a => supports(a, 'stream', ctx.type, ctx.videoId));
-  if (!as.length) { box.innerHTML = `<div class="panel hl">No stream addon is installed for this. <button class="btn pri sm" data-nav="addons" data-close="1">Connect Real-Debrid</button></div>`; return; }
   const groups = as.map(a => ({ a, state: 'load', streams: [] })); const tok = box._t = Math.random();
   const paint = () => {
     if (box._t !== tok) return;
     const loading = groups.filter(g => g.state === 'load').length, total = groups.reduce((n, g) => n + g.streams.length, 0);
     box._streams = [];
-    box.innerHTML = `<h3>${esc(ctx.season ? `S${ctx.season}·E${ctx.episode} ${ctx.epTitle || ''}` : 'Streams')}</h3>${loading ? `<div class="muted"><span class="spin"></span>Searching ${loading} addon${loading > 1 ? 's' : ''}…</div>` : (!total ? '<div class="muted">No streams found.</div>' : '')}
-     <div class="streams">${groups.map(g => `<div class="sg">${esc(g.a.manifest.name)}</div>${g.state === 'err' ? `<div class="err" style="font-size:13px">${esc(g.err)}</div>` : ''}${g.streams.map(s => {
-      const i = box._streams.push({ s, a: g.a }) - 1, playable = /^https?:\/\//i.test(s.url || ''), ext = s.externalUrl || s.ytId;
-      return `<button class="stream ${playable || ext ? '' : 'no'}" data-si="${i}"><span class="sn">${esc(s.name || g.a.manifest.name)}</span><span class="st">${esc(s.title || s.description || '')}</span><span class="go">${playable ? '▶ Play' : ext ? 'Open' : s.infoHash ? 'Needs debrid' : 'N/A'}</span></button>`;
-    }).join('')}`).join('')}</div>`;
-    $$('[data-si]', box).forEach(b => b.onclick = () => { const { s, a } = box._streams[+b.dataset.si]; startStream({ ...ctx, srcUrl: a.url }, s); });
+    const rdGroups = groups.map(g => {
+      const sorted = g.streams.slice().sort((x,y) => qualityRank(y)-qualityRank(x));
+      return `<div class="sg">${esc(g.a.manifest.name)}</div>${g.state === 'err' ? `<div class="err" style="font-size:13px">${esc(g.err)}</div>` : ''}${sorted.map(s => {
+        const i = box._streams.push({ s, a: g.a }) - 1, playable = /^https?:\/\//i.test(s.url || ''), ext = s.externalUrl || s.ytId;
+        return `<button class="stream ${playable || ext ? '' : 'no'}" data-si="${i}"><span class="sn">${esc(s.name || g.a.manifest.name)}</span><span class="st">${esc(s.title || s.description || '')}</span><span class="go">${playable ? '▶ Play' : ext ? 'Open' : s.infoHash ? 'Needs debrid' : 'N/A'}</span></button>`;
+      }).join('')}`;
+    }).join('');
+    box.innerHTML = `<h3>${esc(ctx.season ? `S${ctx.season}·E${ctx.episode} ${ctx.epTitle || ''}` : 'Streams')}</h3>${loading ? `<div class="muted"><span class="spin"></span>Searching ${loading} addon${loading > 1 ? 's' : ''}…</div>` : (!total ? '<div class="muted">No Real-Debrid / TorrentIO streams found yet.</div>' : '')}<div class="streams">${rdGroups}</div>${nativeResults(ctx,box)}`;
+    $$('[data-si]', box).forEach(b => b.onclick = () => {
+      const item=box._streams[+b.dataset.si];
+      if(item.native) return openPlayer({...ctx,srcUrl:item.url},{url:item.url,name:item.name,title:item.name});
+      startStream({...ctx,srcUrl:item.a.url},item.s);
+    });
   };
   paint();
   await Promise.all(groups.map(async g => {
