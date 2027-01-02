@@ -574,7 +574,17 @@ const NATIVE_PROVIDERS=[
 {id:'vidnest',name:'VidNest',movie:id=>'https://vidnest.fun/movie/'+id,tv:(id,s,e)=>'https://vidnest.fun/tv/'+id+'/'+s+'/'+e},
 {id:'vidrock',name:'VidRock',movie:id=>'https://vidrock.to/movie/'+id,tv:(id,s,e)=>'https://vidrock.to/tv/'+id+'/'+s+'/'+e}
 ];
-function nativeUrl(id,ctx){const p=NATIVE_PROVIDERS.find(x=>x.id===id);if(!p)throw Error('Unknown provider');return ctx.type==='series'||ctx.type==='tv'?p.tv(ctx.id,ctx.season||1,ctx.episode||1):p.movie(ctx.id)}
+function nativeUrl(id,ctx){
+  const p=NATIVE_PROVIDERS.find(x=>x.id===id); if(!p)throw Error('Unknown provider');
+  const base=ctx.type==='series'||ctx.type==='tv'?p.tv(ctx.id,ctx.season||1,ctx.episode||1):p.movie(ctx.id);
+  const q=[];
+  if(ctx.type==='series'||ctx.type==='tv'){
+    if(id==='vidy') q.push('nextEpisode=true','episodeSelector=true','autoplayNextEpisode=true','autoplay=true');
+    else if(id==='vidfast') q.push('autoPlay=true');
+    else if(id==='vidnest') q.push('nextepisode=true');
+  }
+  return q.length ? base+(base.includes('?')?'&':'?')+q.join('&') : base;
+}
 function qualityRank(s){
   const t=String(s.name||'')+' '+String(s.title||s.description||'');
   const m=t.match(/(?:^|\\s)(2160p|4k|1440p|1080p|720p|576p|480p|360p)(?:\\s|$)/i);
@@ -584,7 +594,7 @@ function qualityRank(s){
 function nativeResults(ctx,box){
   const rows=NATIVE_PROVIDERS.map(p=>{
     const u=nativeUrl(p.id,ctx);
-    const i=box._streams.push({native:true,url:u,name:p.name})-1;
+    const i=box._streams.push({native:true,url:u,name:p.name,providerId:p.id})-1;
     return `<button class="stream native-stream" data-si="${i}"><span class="sn">▶ ${esc(p.name)}</span><span class="st">Kushion Server · Direct playback</span><span class="go">Play</span></button>`;
   }).join('');
   return `<div class="sg">Kushion Servers</div><div class="streams native-streams">${rows}</div>`;
@@ -606,7 +616,7 @@ async function streamsFor(ctx, box) {
     box.innerHTML = `<h3>${esc(ctx.season ? `S${ctx.season}·E${ctx.episode} ${ctx.epTitle || ''}` : 'Streams')}</h3>${loading ? `<div class="muted"><span class="spin"></span>Searching ${loading} addon${loading > 1 ? 's' : ''}…</div>` : (!total ? '<div class="muted">No Real-Debrid / TorrentIO streams found yet.</div>' : '')}<div class="streams">${rdGroups}</div>${nativeResults(ctx,box)}`;
     $$('[data-si]', box).forEach(b => b.onclick = () => {
       const item=box._streams[+b.dataset.si];
-      if(item.native) return openProviderPlayer(ctx, item.url, item.name);
+      if(item.native) return openProviderPlayer(ctx, item.url, item.name, item.providerId);
       startStream({...ctx,srcUrl:item.a.url},item.s);
     });
   };
@@ -1124,30 +1134,78 @@ function openNativePlayer(ctx, stream) {
 
 /* ---------- player ---------- */
 let hls = null;
-function openProviderPlayer(ctx, url, name) {
+function openProviderPlayer(ctx, url, name, providerId) {
   $('#provider-player')?.remove();
   const el = document.createElement('div');
   el.id = 'provider-player';
   el.className = 'player provider-player';
   const sub = ctx.season ? ` · S${ctx.season}E${ctx.episode}` : '';
-  el.innerHTML = `<div class="ptop provider-top"><button class="btn sm" id="provider-back">← Back</button><div class="t">${esc(ctx.title + sub)} · ${esc(name || 'Kushion Server')}</div></div><div class="provider-loading"><span class="spin"></span> Loading ${esc(name || 'provider')}…</div><webview id="provider-webview" src="${esc(url)}" partition="persist:kushion-provider"></webview>`;
+  const sorted = ctx.vids && ctx.vids.slice().sort((a,b)=>((a.season??0)-(b.season??0))||((a.episode??a.number??0)-(b.episode??b.number??0)));
+  const nextVid = sorted && sorted[sorted.findIndex(v=>v.id===ctx.videoId)+1];
+  const nextCtx = nextVid && { ...ctx, videoId: nextVid.id, season: nextVid.season, episode: nextVid.episode ?? nextVid.number, epTitle: nextVid.title || nextVid.name || '' };
+  const nextUrl = nextVid && nativeUrl(providerId,nextCtx);
+  const historyKey = `${providerId||name}:${ctx.type}:${ctx.id}:${ctx.videoId}`;
+  const saved = prof().watchHistory?.[historyKey];
+  el.innerHTML = `<div class="ptop provider-top"><button class="btn sm" id="provider-back">← Back</button><div class="t">${esc(ctx.title + sub)} · ${esc(name || 'Kushion Server')}</div>${nextVid ? '<button class="btn sm" id="provider-next">Next episode ⏭</button>' : ''}</div>
+    <div class="provider-loading"><span class="spin"></span> Loading ${esc(name || 'provider')}…</div>
+    <webview id="provider-webview" src="${esc(url)}" partition="persist:kushion-provider" allowpopups></webview>
+    <div class="provider-controls" id="provider-controls">
+      <span class="provider-time" id="provider-time">0:00 / 0:00</span>
+      <input class="provider-seek" id="provider-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+      <button class="btn sm" id="provider-play">▶</button>
+      <input class="provider-vol" id="provider-vol" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+      <button class="btn sm" id="provider-full">⛶</button>
+    </div>`;
   document.body.append(el);
-  const view = $('#provider-webview', el);
-  const loading = $('.provider-loading', el);
-  const close = () => el.remove();
-  $('#provider-back', el).onclick = close;
-  view.addEventListener('did-start-loading', () => loading.classList.remove('hide'));
-  view.addEventListener('did-stop-loading', () => loading.classList.add('hide'));
-  view.addEventListener('did-fail-load', e => {
-    if (e.errorCode === -3) return;
+  const view = $('#provider-webview', el), loading = $('.provider-loading', el);
+  const seek=$('#provider-seek',el), vol=$('#provider-vol',el), play=$('#provider-play',el), time=$('#provider-time',el);
+  let poll=0, lastState=null, going=false, lastSave=0, closed=false;
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0));const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0')};
+  const guest=code=>view.executeJavaScript(code,true).catch(()=>null);
+  const saveHistory=(state={},completed=false,force=false)=>{
+    if(!prof()||!ctx.videoId)return;
+    const now=Date.now(); if(!force&&!completed&&now-lastSave<5000)return; lastSave=now;
+    const p=prof(); p.watchHistory=p.watchHistory||{};
+    p.watchHistory[historyKey]={id:ctx.id,type:ctx.type,name:ctx.title,poster:ctx.poster||'',videoId:ctx.videoId,season:ctx.season,episode:ctx.episode,episodeTitle:ctx.epTitle||'',providerId:providerId||'',provider:name||'',pos:Math.floor(state.currentTime||0),dur:Math.floor(state.duration||0),ts:now,completed:!!completed};
+    const keys=Object.keys(p.watchHistory); if(keys.length>120) keys.sort((a,b)=>(p.watchHistory[a].ts||0)-(p.watchHistory[b].ts||0)).slice(0,keys.length-120).forEach(k=>delete p.watchHistory[k]);
+    savePart('watchHistory');
+  };
+  const syncGuest=()=>guest(`(()=>{const v=document.querySelector('video');if(!v)return null;v.controls=false;return {currentTime:v.currentTime||0,duration:Number.isFinite(v.duration)?v.duration:0,paused:v.paused,ended:v.ended,volume:v.muted?0:v.volume||0.0,muted:v.muted}})()`);
+  const inject=()=>guest(`(()=>{const v=document.querySelector('video');if(!v)return false;v.controls=false;let s=document.getElementById('kushion-video-style');if(!s){s=document.createElement('style');s.id='kushion-video-style';s.textContent='video::-webkit-media-controls{display:none!important}video::-webkit-media-controls-enclosure{display:none!important}';document.head.appendChild(s)}return true})()`).then(ok=>{if(ok&&saved?.pos) guest(`(()=>{const v=document.querySelector('video');if(!v)return false;try{v.currentTime=${Math.max(0,saved.pos)}}catch{};return true})()`);});
+  const setRange=(input,active=false)=>{if(!input)return;const max=+input.max||1,val=Math.max(0,Math.min(max,+input.value||0));input.style.setProperty('--pct',(val/max*100)+'%');input.classList.toggle('held',active)};
+  const close=()=>{if(closed)return;closed=true;clearInterval(poll);el.remove();};
+  const goNext=async()=>{if(!nextVid||going)return;going=true;saveHistory(lastState,true,true);toast('Loading the next episode…');close();openProviderPlayer(nextCtx,nextUrl,name,providerId)};
+  $('#provider-back',el).onclick=close;
+  $('#provider-next',el)?.addEventListener('click',goNext);
+  $('#provider-play',el).onclick=()=>guest(`(()=>{const v=document.querySelector('video');if(!v)return false;return v.paused?v.play().then(()=>true): (v.pause(),true)})()`);
+  seek.oninput=()=>{setRange(seek,true);guest(`(()=>{const v=document.querySelector('video');if(!v||!v.duration)return false;v.currentTime=(${+seek.value}/1000)*v.duration;return true})()`)};
+  vol.oninput=()=>{setRange(vol,true);guest(`(()=>{const v=document.querySelector('video');if(!v)return false;v.muted=false;v.volume=${Math.max(0,Math.min(1,+vol.value))};return true})()`)};
+  $('#provider-full',el).onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else el.requestFullscreen?.().catch(()=>{})};
+  view.addEventListener('did-start-loading',()=>loading.classList.remove('hide'));
+  view.addEventListener('did-stop-loading',()=>{loading.classList.add('hide');inject();});
+  view.addEventListener('did-finish-load',inject);
+  view.addEventListener('did-fail-load',e=>{
+    if(e.errorCode===-3)return;
     loading.classList.remove('hide');
-    loading.innerHTML = `<b>Provider failed to load.</b><br><button class="btn sm" id="provider-retry">Retry</button>`;
-    $('#provider-retry', loading).onclick = () => view.reload();
+    loading.innerHTML=`<b>Provider failed to load.</b><br><button class="btn sm" id="provider-retry">Retry</button>`;
+    $('#provider-retry',loading).onclick=()=>view.reload();
   });
-  const onKey = e => { if (e.key === 'Escape') { close(); removeEventListener('keydown', onKey); } };
-  addEventListener('keydown', onKey);
-  el.addEventListener('remove', () => removeEventListener('keydown', onKey), { once: true });
+  poll=setInterval(async()=>{
+    if(closed)return;
+    const st=await syncGuest(); if(!st)return;
+    lastState=st; time.textContent=`${fmt(st.currentTime)} / ${fmt(st.duration)}`;
+    seek.value=st.duration?Math.round(st.currentTime/st.duration*1000):0; setRange(seek);
+    vol.value=st.volume; setRange(vol);
+    play.textContent=st.paused?'▶':'⏸';
+    saveHistory(st,false,false);
+    if(st.ended&&!going&&nextVid){saveHistory(st,true,true);if(PS().autoNext)goNext();}
+  },700);
+  const onKey=e=>{if(e.key==='Escape'){close();removeEventListener('keydown',onKey)}};
+  addEventListener('keydown',onKey);
+  el.addEventListener('remove',()=>removeEventListener('keydown',onKey),{once:true});
+  if(saved?.pos) toast(`Resuming ${name} at ${fmt(saved.pos)}`);
 }
+
 function openPlayer(ctx, stream, opt = {}) {
   if (!opt.basic && SHELL === 'win') { nativeReady().then(ok => ok ? openNativePlayer(ctx, stream) : openPlayer(ctx, stream, { basic: true })); return; }
   $('#player')?.remove();
