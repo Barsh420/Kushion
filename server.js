@@ -260,7 +260,7 @@ async function api(req, res, url) {
       if (!good) { noteFail(ip); return json(res, 401, { error: 'Wrong username or password', noauth: true }); }
       return json(res, 200, { token: makeToken(u.id), ...view(u) });
     }
-    if (p === '/api/info') return json(res, 200, { name: 'HotBoxTV On Demand', registration: ALLOW_REGISTER, trakt: TRAKT_BUILTIN, cache: cacheCfg.enabled });
+    if (p === '/api/info') return json(res, 200, { name: 'Kushion', version: '2.1.29', registration: ALLOW_REGISTER, trakt: TRAKT_BUILTIN, cache: cacheCfg.enabled });
     if (p === '/api/media' && (m === 'GET' || m === 'HEAD')) return media(req, res, url);
     if (p === '/api/localmedia' && (m === 'GET' || m === 'HEAD')) return localMedia(req, res, url);
 
