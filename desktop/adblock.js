@@ -77,7 +77,7 @@ async function hide(frame){
  const {styles}=engine.getCosmeticsFilters({url:frame.url,hostname:name,domain:name.split('.').slice(-2).join('.'),classes:used.classes,ids:used.ids});
  if(styles)await frame.executeJavaScript(`{let s=document.getElementById('kushion-hide');if(!s){s=document.createElement('style');s.id='kushion-hide';(document.head||document.documentElement).append(s)}s.textContent=${JSON.stringify(styles)}}`);
 }
-const known=list=>BLOCKERS.filter(b=>b.works&&list.includes(b.id)).map(b=>b.id);
+const known=list=>BLOCKERS.filter(b=>list.includes(b.id)).map(b=>b.id);
 // Fake "I'm not a robot" pages copy a command and ask the user to paste it into Windows (Win+R). Player pages have no
 // reason to touch the clipboard, so they may not, and a page that looks like this trick is replaced by a warning.
 // This is always on, whichever ad blockers are chosen.

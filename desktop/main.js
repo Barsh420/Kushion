@@ -18,6 +18,22 @@ const readConfig=()=>{try{return JSON.parse(fs.readFileSync(configFile,'utf8').r
 const base=()=>'http://localhost:'+port;
 const isKushion=u=>{try{return new URL(u).origin===base()}catch{return false}};
 const isWeb=u=>{try{return ['https:','http:'].includes(new URL(u).protocol)}catch{return false}};
+// Kushion's native provider links are web player pages, not raw media files. Open them in
+// a dedicated in-app browser window so the main mpv/direct-stream path stays untouched.
+const PROVIDER_HOSTS=new Set(['vidy.st','vidup.to','vsembed.ru','player.vidfast.vc','vidcore.io','vidnext.pro','vidnest.fun','vidrock.to']);
+const isProvider=u=>{try{const h=new URL(u).hostname.toLowerCase();return [...PROVIDER_HOSTS].some(x=>h===x||h.endsWith('.'+x))}catch{return false}};
+function openProviderWindow(url){
+ try{
+  const u=new URL(url); if(!isProvider(u.href))return false;
+  const w=new BrowserWindow({width:1280,height:820,minWidth:720,minHeight:480,show:false,title:'Kushion Player',backgroundColor:'#160a27',autoHideMenuBar:true,
+   webPreferences:{contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false}});
+  w.once('ready-to-show',()=>w.show());
+  w.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+  w.webContents.on('will-navigate',e=>{try{const n=new URL(e.url);if(!['http:','https:'].includes(n.protocol)||!isProvider(n.href))e.preventDefault()}catch{e.preventDefault()}});
+  w.loadURL(u.href).catch(()=>{});
+  return true;
+ }catch{return false}
+}
 
 const portBusy=()=>new Promise(done=>{
  const s=net.connect({port,host:'127.0.0.1'});
@@ -149,7 +165,7 @@ function hideToTray(){
 function createWindow(){
  win=new BrowserWindow({width:1320,height:860,minWidth:480,minHeight:480,show:false,title:'Kushion',backgroundColor:'#1a0b2e',autoHideMenuBar:true,
   icon:path.join(ROOT,'windows','Kushion.ico'),
-  webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false}});
+  webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false,webviewTag:true}});
  win.once('ready-to-show',()=>win.show());
  win.on('closed',()=>{win=null});
  win.on('close',e=>{if(tray&&!quitting&&!closed){e.preventDefault();hideToTray()}});
@@ -162,7 +178,8 @@ function createWindow(){
  adblock.setup(session.defaultSession,wc,home,isKushion);menu();
  cache.start(session.defaultSession,app.getPath('userData'));
  // Links on Kushion's own pages open in the normal browser (see preload.js).
- // Anything else that asks for a new window, such as a pop-up from an embedded player, is refused.
+ // Keep provider playback inside the main Kushion window. Popups are refused; the frontend
+ // renders an Electron <webview> overlay for approved provider pages instead.
  wc.setWindowOpenHandler(()=>({action:'deny'}));
  const stay=e=>{if(e.isMainFrame!==false&&!isKushion(e.url))e.preventDefault()};
  wc.on('will-navigate',stay);wc.on('will-redirect',stay);

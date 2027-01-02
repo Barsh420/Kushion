@@ -18,7 +18,20 @@ export class KushionPlayer{
   this.info=info;this.servers=info.servers.map(s=>({...s,state:'',mbps:0}));
   this.active=null;this.hls=null;this.run=0;this.tried=new Set();this.stallTimer=0;
   this.root=el(`<div class="kplayer"><main class="kwatch"><section>
-   <video controls playsinline></video>
+   <div class="kvideo-wrap">
+   <video playsinline></video>
+   <div class="kcontrols" aria-label="Video controls">
+    <div class="kseek-row"><span class="ktime" data-k-time>0:00</span><input class="kseek" data-k-seek type="range" min="0" max="1000" value="0" step="1" aria-label="Seek"><span class="ktime" data-k-dur>0:00</span></div>
+    <div class="kcontrol-row">
+     <button class="kctrl" data-k-play aria-label="Play">${icon('play')}</button>
+     <button class="kctrl" data-k-rew aria-label="Back 10 seconds">${icon('rew')}</button>
+     <button class="kctrl" data-k-fwd aria-label="Forward 10 seconds">${icon('fwd')}</button>
+     <button class="kctrl" data-k-mute aria-label="Mute">${icon('vol')}</button>
+     <input class="kvolume" data-k-volume type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+     <button class="kctrl kfull" data-k-full aria-label="Fullscreen">${icon('full')}</button>
+    </div>
+   </div>
+  </div>
    <div class="under"><button class="btn icon" data-k="back" aria-label="Back">${icon('back')}</button>
    <div><h1>${esc(info.title)}</h1><p class="kstatus" role="status"></p></div></div>
    <p class="kcredit muted"></p></section>
@@ -29,6 +42,23 @@ export class KushionPlayer{
    ${info.editable?`<button class="btn small ghost" data-k="edit">${icon('edit')} Edit video</button>`:''}
    </aside></main></div>`);
   this.video=$('video',this.root);
+  this.kcontrols=$('.kcontrols',this.root); this.seek=$('[data-k-seek]',this.root); this.kvol=$('[data-k-volume]',this.root);
+  this.kplay=$('[data-k-play]',this.root); this.kmute=$('[data-k-mute]',this.root);
+  const ktime=$('[data-k-time]',this.root), kdur=$('[data-k-dur]',this.root);
+  const paintRange=(input,active=false)=>{ if(!input)return; const max=+input.max||1, val=Math.max(0,Math.min(max,+input.value||0)); input.style.setProperty('--pct',(val/max*100)+'%'); input.classList.toggle('held',active); };
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+  const syncControls=()=>{const v=this.video,d=Number.isFinite(v.duration)?v.duration:0;this.seek.max=1000;this.seek.value=d?Math.round((v.currentTime/d)*1000):0;ktime.textContent=fmt(v.currentTime);kdur.textContent=fmt(d);paintRange(this.seek);this.kplay.innerHTML=icon(v.paused?'play':'pause');this.kplay.setAttribute('aria-label',v.paused?'Play':'Pause');this.kmute.innerHTML=icon(v.muted||v.volume===0?'mute':'vol');this.kvol.value=v.muted?0:v.volume;paintRange(this.kvol);};
+  const hold=(input,on)=>{input.addEventListener('pointerdown',()=>paintRange(input,true));input.addEventListener('pointerup',()=>paintRange(input,false));input.addEventListener('pointercancel',()=>paintRange(input,false));};
+  hold(this.seek,true); hold(this.kvol,false);
+  this.kplay.onclick=()=>this.video.paused?this.video.play().catch(()=>{}):this.video.pause();
+  $('[data-k-rew]',this.root).onclick=()=>{this.video.currentTime=Math.max(0,this.video.currentTime-10)};
+  $('[data-k-fwd]',this.root).onclick=()=>{this.video.currentTime=Math.min(this.video.duration||Infinity,this.video.currentTime+10)};
+  this.seek.oninput=()=>{const d=Number.isFinite(this.video.duration)?this.video.duration:0;if(d)this.video.currentTime=(+this.seek.value/1000)*d;paintRange(this.seek,true)};
+  this.kvol.oninput=()=>{this.video.muted=false;this.video.volume=+this.kvol.value;paintRange(this.kvol,true);syncControls()};
+  this.kmute.onclick=()=>{this.video.muted=!this.video.muted;syncControls()};
+  $('[data-k-full]',this.root).onclick=()=>{const r=this.root.closest('.kplayer')||this.root;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else r.requestFullscreen?.().catch(()=>{})};
+  for(const ev of ['loadedmetadata','durationchange','timeupdate','play','pause','volumechange','progress'])this.video.addEventListener(ev,syncControls);
+  syncControls();
   const credit=$('.kcredit',this.root);credit.append(info.credit||'');
   if(info.source&&/^https:\/\//.test(info.source)){const a=el(`<a class="accent" target="_blank" rel="noopener noreferrer">Source and licence</a>`);a.href=info.source;if(info.credit)credit.append(' · ');credit.append(a)}
   this.root.addEventListener('click',e=>{
