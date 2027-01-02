@@ -1,4 +1,5 @@
 name: Kushion integration validation and Windows installer
+# HotBox baseline rebuild trigger
 
 on:
   push:
