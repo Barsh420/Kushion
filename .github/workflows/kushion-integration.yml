@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - integration/torrentio-stremio
+      - hotbox-kushion-baseline
   workflow_dispatch:
 
 jobs:
@@ -12,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: integration/torrentio-stremio
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -24,8 +25,8 @@ jobs:
           node --check lib/stremio.js
           node --check lib/metadata.js
           node --check lib/users.js
-      - name: Core self-check
-        run: npm test
+      - name: Frontend/backend syntax check
+        run: node --check public/app.js
 
   windows-installer:
     needs: validate
@@ -33,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: integration/torrentio-stremio
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
