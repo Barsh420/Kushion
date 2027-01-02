@@ -662,7 +662,7 @@ async function settingsDialog() {
     if (!info || !info.items) { abbox.innerHTML = '<div class="muted">Ad-blocker controls are available in the Kushion desktop app.</div>'; return; }
     abbox.innerHTML = '<div class="stack">' + info.items.map(b => `
       <label class="chk" style="align-items:flex-start;gap:10px">
-        <input type="checkbox" data-ab="${esc(b.id)}" ${b.on ? 'checked' : ''} ${b.works ? '' : 'disabled'}>
+        <input type="checkbox" data-ab="${esc(b.id)}" ${b.on ? 'checked' : ''}>
         <span><b>${esc(b.name)}</b> <span class="muted">(${esc(b.status)})</span><br><span class="muted" style="font-size:13px">${esc(b.about)}</span></span>
       </label>`).join('') + '</div>';
     $$('[data-ab]', abbox).forEach(i => i.onchange = async () => {
