@@ -185,3 +185,8 @@ h3{margin:0 0 8px}
 .tlang .chk{color:var(--txt)}
 
 .native-panel{margin-top:18px;padding:14px 0;border-top:1px solid var(--line)}.native-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.native-row select{min-width:210px;flex:1}.native-note{font-size:12.5px;margin-top:8px}
+
+/* active ad-blocker badge beside search */
+.ab-badge{display:none;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mut);font-size:12px;font-weight:700;line-height:1;cursor:default}
+.ab-badge.on{color:var(--g);border-color:var(--g);box-shadow:0 0 10px color-mix(in srgb,var(--g) 18%,transparent)}
+.ab-badge.off{opacity:.72}
