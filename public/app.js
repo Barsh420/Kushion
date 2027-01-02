@@ -88,8 +88,8 @@ function shell(inner) {
   <span id="ab-badge" class="ab-badge" title="Ad blockers"></span>
   <button class="gear" id="setBtn" title="Settings">⚙</button>
   <button class="me" id="meBtn" title="Profiles & account"><span class="e">${esc(p.emoji)}</span><span class="n">${esc(p.name)}</span></button></header>
-  <main id="main">${inner}</main>
-  refreshAdblockBadge();`;
+  <main id="main">${inner}</main>`;
+  refreshAdblockBadge();
 }
 function render() {
   if (!S.token) return authView();
