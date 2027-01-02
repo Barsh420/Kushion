@@ -212,3 +212,5 @@ h3{margin:0 0 8px}
 .provider-player #provider-next::first-letter{color:var(--g)}
 .provider-player #provider-next:hover{background:#8f43d8;color:#fff}
 .provider-player #provider-next:active,.provider-player #provider-next:focus-visible{border-color:var(--g);box-shadow:0 0 6px var(--g),0 0 16px color-mix(in srgb,var(--g) 55%,transparent);outline:none}
+
+.provider-player #provider-next .provider-next-icon{color:var(--g);font-size:.9em;margin-right:4px;text-shadow:0 0 5px color-mix(in srgb,var(--g) 55%,transparent)}
