@@ -633,11 +633,11 @@ function paintAdblockBadge(info) {
   const b = $('#ab-badge'); if (!b) return;
   const items = Array.isArray(info?.items) ? info.items : [];
   const active = items.filter(x => x.on && x.works !== false);
-  b.textContent = active.length ? '🛡 ' + active.length + ' ad blocker' + (active.length === 1 ? '' : 's') : '🛡 Ad blockers off';
+  b.textContent = active.length ? '🛡 ' + active.map(x => x.name.replace(/\s*\+ filters/i, '')).join(' • ') : '🛡 Ad blockers off';
   b.title = active.length ? active.map(x => x.name).join(', ') + ' enabled' : 'No ad blockers enabled';
   b.classList.toggle('on', active.length > 0);
   b.classList.toggle('off', active.length === 0);
-  b.style.display = items.length ? 'inline-flex' : 'none';
+  b.style.display = 'inline-flex';
 }
 async function refreshAdblockBadge() {
   const desktopAB = window.kushionDesktop?.blockers;
