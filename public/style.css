@@ -190,3 +190,8 @@ h3{margin:0 0 8px}
 .ab-badge{display:none;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mut);font-size:12px;font-weight:700;line-height:1;cursor:default}
 .ab-badge.on{color:var(--g);border-color:var(--g);box-shadow:0 0 10px color-mix(in srgb,var(--g) 18%,transparent)}
 .ab-badge.off{opacity:.72}
+
+/* ad-blocker settings status labels */
+.ab-status{font-weight:700}
+.ab-status.working{color:var(--g)}
+.ab-status.not-working{color:#555;opacity:.9}
