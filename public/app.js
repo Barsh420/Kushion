@@ -604,7 +604,7 @@ async function streamsFor(ctx, box) {
     box.innerHTML = `<h3>${esc(ctx.season ? `S${ctx.season}·E${ctx.episode} ${ctx.epTitle || ''}` : 'Streams')}</h3>${loading ? `<div class="muted"><span class="spin"></span>Searching ${loading} addon${loading > 1 ? 's' : ''}…</div>` : (!total ? '<div class="muted">No Real-Debrid / TorrentIO streams found yet.</div>' : '')}<div class="streams">${rdGroups}</div>${nativeResults(ctx,box)}`;
     $$('[data-si]', box).forEach(b => b.onclick = () => {
       const item=box._streams[+b.dataset.si];
-      if(item.native) return openPlayer({...ctx,srcUrl:item.url},{url:item.url,name:item.name,title:item.name});
+      if(item.native){ if(window.kushionDesktop?.openProvider) return window.kushionDesktop.openProvider(item.url); return void window.open(item.url,'_blank','noopener'); }
       startStream({...ctx,srcUrl:item.a.url},item.s);
     });
   };
