@@ -85,9 +85,11 @@ function shell(inner) {
   app.innerHTML = `<header class="top"><img class="brand" src="/icon.svg" alt="Kushion" data-nav="home">
   <nav class="nav">${[['home', 'Home'], ['discover', 'Discover'], ['library', 'Library'], ['mymedia', 'My Media'], ['addons', 'Addons']].map(([k, n]) => `<button data-nav="${k}" class="${S.view === k ? 'on' : ''}">${n}</button>`).join('')}</nav>
   <form class="sbox" id="sform"><input id="q" type="search" placeholder="Search movies & series…" autocomplete="off" value="${esc(S.q || '')}"></form>
+  <span id="ab-badge" class="ab-badge" title="Ad blockers"></span>
   <button class="gear" id="setBtn" title="Settings">⚙</button>
   <button class="me" id="meBtn" title="Profiles & account"><span class="e">${esc(p.emoji)}</span><span class="n">${esc(p.name)}</span></button></header>
-  <main id="main">${inner}</main>`;
+  <main id="main">${inner}</main>
+  refreshAdblockBadge();`;
 }
 function render() {
   if (!S.token) return authView();
@@ -627,6 +629,21 @@ const PDEF = { escExit: true, arrowSeek: true, autoNext: true, nextNotice: true,
 const PS = () => ({ ...PDEF, ...((S.settings && S.settings.player) || {}) });
 function setPS(k, val) { S.settings.player = { ...PS(), [k]: val }; saveSettings(); }
 const fmtBytes = n => n < 0 ? 'unknown' : n >= 1e12 ? (n / 1e12).toFixed(1) + ' TB' : n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.round(n / 1e6) + ' MB';
+function paintAdblockBadge(info) {
+  const b = $('#ab-badge'); if (!b) return;
+  const items = Array.isArray(info?.items) ? info.items : [];
+  const active = items.filter(x => x.on && x.works !== false);
+  b.textContent = active.length ? '🛡 ' + active.length + ' ad blocker' + (active.length === 1 ? '' : 's') : '🛡 Ad blockers off';
+  b.title = active.length ? active.map(x => x.name).join(', ') + ' enabled' : 'No ad blockers enabled';
+  b.classList.toggle('on', active.length > 0);
+  b.classList.toggle('off', active.length === 0);
+  b.style.display = items.length ? 'inline-flex' : 'none';
+}
+async function refreshAdblockBadge() {
+  const desktopAB = window.kushionDesktop?.blockers;
+  if (!desktopAB) return;
+  try { paintAdblockBadge(await desktopAB()); } catch { }
+}
 async function settingsDialog() {
   const ps = PS(), chk = (k, t) => `<label class="chk"><input type="checkbox" data-p="${k}" ${ps[k] ? 'checked' : ''}> ${t}</label>`;
   const m = modal(`<div style="padding:18px"><h3 style="margin-top:0">Settings</h3>
@@ -641,14 +658,15 @@ async function settingsDialog() {
   themePicker($('#thbox', m));  const abbox = $('#abbox', m);
   const desktopAB = window.kushionDesktop?.blockers;
   const paintAB = info => {
+    paintAdblockBadge(info);
     if (!info || !info.items) { abbox.innerHTML = '<div class="muted">Ad-blocker controls are available in the Kushion desktop app.</div>'; return; }
     abbox.innerHTML = '<div class="stack">' + info.items.map(b => `
       <label class="chk" style="align-items:flex-start;gap:10px">
         <input type="checkbox" data-ab="${esc(b.id)}" ${b.on ? 'checked' : ''} ${b.works ? '' : 'disabled'}>
         <span><b>${esc(b.name)}</b> <span class="muted">(${esc(b.status)})</span><br><span class="muted" style="font-size:13px">${esc(b.about)}</span></span>
       </label>`).join('') + '</div>';
-    $('[data-ab]', abbox).forEach(i => i.onchange = async () => {
-      const selected = $('[data-ab]:checked', abbox).map(x => x.dataset.ab);
+    $$('[data-ab]', abbox).forEach(i => i.onchange = async () => {
+      const selected = $$('[data-ab]:checked', abbox).map(x => x.dataset.ab);
       try { paintAB(await desktopAB(selected)); toast('Ad-blocker settings saved'); }
       catch (e) { i.checked = !i.checked; toast('Could not change ad blockers: ' + e.message); }
     });
@@ -657,6 +675,7 @@ async function settingsDialog() {
     try { paintAB(await desktopAB()); } catch (e) { abbox.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
     window.kushionDesktop.onBlockers?.(paintAB);
   } else paintAB(null);
+  refreshAdblockBadge();
  $('#mfb', m).onclick = () => foldersDialog(); $('#stk', m).onclick = () => { m.close(); traktDialog(); }; $('#scl', m).onclick = clearLocal;
   $$('[data-p]', m).forEach(i => i.onchange = () => setPS(i.dataset.p, i.type === 'checkbox' ? i.checked : +i.value));
   const box = $('#cbox', m);
