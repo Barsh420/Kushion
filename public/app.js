@@ -634,10 +634,30 @@ async function settingsDialog() {
    <div class="sgrp">Player</div>
    <div class="stack">${chk('escExit', 'Esc key exits fullscreen')}${chk('arrowSeek', 'Left / right arrow keys skip 10 seconds back / forward')}${chk('autoNext', 'Auto-play the next episode')}${chk('nextNotice', 'Show an “Up next” notification near the end of an episode')}${SHELL === 'win' ? chk('basicPlayer', 'Use the basic built-in player instead of the HotBoxTV player (the HotBoxTV player plays Dolby/DTS surround, HEVC and MKV)') : ''}
     <label class="row" style="gap:8px">Show the notification for <select data-p="noticeSecs">${[5, 10, 15, 20, 30, 45, 60].map(n => `<option value="${n}" ${ps.noticeSecs === n ? 'selected' : ''}>${n}</option>`).join('')}</select> seconds</label></div>
+   <div class="sgrp">Ad blockers</div><div id="abbox"><span class="spin"></span>Loading…</div>
    <div class="sgrp">Streaming cache</div><div id="cbox"><span class="spin"></span>Loading…</div>
    <div class="sgrp">My media folders</div><div id="mfbox" class="row"><button class="btn sm" id="mfb">Manage media folders</button><button class="btn sm" data-nav="mymedia" data-close="1">Open My Media</button></div>
    <div class="sgrp">Accounts &amp; links</div><div class="row"><button class="btn sm" data-nav="addons" data-close="1">Real-Debrid &amp; addons</button><button class="btn sm" id="stk">${TR() && TR().access ? 'Trakt: connected ✓' : 'Log in with Trakt'}</button><button class="btn sm" id="scl">Clear local data</button></div></div>`);
-  themePicker($('#thbox', m)); $('#mfb', m).onclick = () => foldersDialog(); $('#stk', m).onclick = () => { m.close(); traktDialog(); }; $('#scl', m).onclick = clearLocal;
+  themePicker($('#thbox', m));  const abbox = $('#abbox', m);
+  const desktopAB = window.kushionDesktop?.blockers;
+  const paintAB = info => {
+    if (!info || !info.items) { abbox.innerHTML = '<div class="muted">Ad-blocker controls are available in the Kushion desktop app.</div>'; return; }
+    abbox.innerHTML = '<div class="stack">' + info.items.map(b => `
+      <label class="chk" style="align-items:flex-start;gap:10px">
+        <input type="checkbox" data-ab="${esc(b.id)}" ${b.on ? 'checked' : ''} ${b.works ? '' : 'disabled'}>
+        <span><b>${esc(b.name)}</b> <span class="muted">(${esc(b.status)})</span><br><span class="muted" style="font-size:13px">${esc(b.about)}</span></span>
+      </label>`).join('') + '</div>';
+    $('[data-ab]', abbox).forEach(i => i.onchange = async () => {
+      const selected = $('[data-ab]:checked', abbox).map(x => x.dataset.ab);
+      try { paintAB(await desktopAB(selected)); toast('Ad-blocker settings saved'); }
+      catch (e) { i.checked = !i.checked; toast('Could not change ad blockers: ' + e.message); }
+    });
+  };
+  if (desktopAB) {
+    try { paintAB(await desktopAB()); } catch (e) { abbox.innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+    window.kushionDesktop.onBlockers?.(paintAB);
+  } else paintAB(null);
+ $('#mfb', m).onclick = () => foldersDialog(); $('#stk', m).onclick = () => { m.close(); traktDialog(); }; $('#scl', m).onclick = clearLocal;
   $$('[data-p]', m).forEach(i => i.onchange = () => setPS(i.dataset.p, i.type === 'checkbox' ? i.checked : +i.value));
   const box = $('#cbox', m);
   const paint = c => {
