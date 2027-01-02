@@ -206,3 +206,9 @@ h3{margin:0 0 8px}
 .ab-status{font-weight:700}
 .ab-status.working{color:var(--g)}
 .ab-status.not-working{color:#555;opacity:.9}
+
+/* Kushion provider next-episode control */
+.provider-player #provider-next{background:#7b2fc9;color:#fff;border:1px solid #7b2fc9;box-shadow:0 0 0 transparent;transition:box-shadow .15s ease,border-color .15s ease,transform .08s ease}
+.provider-player #provider-next::first-letter{color:var(--g)}
+.provider-player #provider-next:hover{background:#8f43d8;color:#fff}
+.provider-player #provider-next:active,.provider-player #provider-next:focus-visible{border-color:var(--g);box-shadow:0 0 6px var(--g),0 0 16px color-mix(in srgb,var(--g) 55%,transparent);outline:none}
