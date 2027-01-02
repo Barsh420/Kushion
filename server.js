@@ -62,7 +62,7 @@ function body(req, max = 2e6) {
   });
 }
 
-const newProfile = (name, emoji, addons) => ({ id: rid(), name: String(name || 'Profile').slice(0, 24), emoji: emoji || '🎯', addons: addons ?? null, favs: [], progress: {} });
+const newProfile = (name, emoji, addons) => ({ id: rid(), name: String(name || 'Profile').slice(0, 24), emoji: emoji || '🎯', addons: addons ?? null, favs: [], progress: {}, watchHistory: {} });
 const TORRENTIO = 'https://torrentio.strem.fun/';
 const torrentioUrl = rd => TORRENTIO + (rd.nocam || rd.no4k ? 'qualityfilter=' + [rd.nocam && 'scr,cam', rd.no4k && '4k'].filter(Boolean).join(',') + '|' : '') + 'realdebrid=' + rd.key + '/manifest.json';
 const rdView = rd => rd ? { username: rd.username, premium: !!rd.premium, expires: rd.expires || null, nocam: !!rd.nocam, no4k: !!rd.no4k, url: torrentioUrl(rd) } : null;
@@ -352,6 +352,7 @@ async function api(req, res, url) {
         if (Array.isArray(b.addons)) pr.addons = b.addons.slice(0, 60);
         if (Array.isArray(b.favs)) pr.favs = b.favs.slice(0, 2000);
         if (b.progress && typeof b.progress === 'object' && !Array.isArray(b.progress)) pr.progress = b.progress;
+        if (b.watchHistory && typeof b.watchHistory === 'object' && !Array.isArray(b.watchHistory)) pr.watchHistory = b.watchHistory;
         save(); return json(res, 200, { ok: true });
       }
       if (m === 'DELETE') {
