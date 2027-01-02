@@ -604,7 +604,7 @@ async function streamsFor(ctx, box) {
     box.innerHTML = `<h3>${esc(ctx.season ? `S${ctx.season}·E${ctx.episode} ${ctx.epTitle || ''}` : 'Streams')}</h3>${loading ? `<div class="muted"><span class="spin"></span>Searching ${loading} addon${loading > 1 ? 's' : ''}…</div>` : (!total ? '<div class="muted">No Real-Debrid / TorrentIO streams found yet.</div>' : '')}<div class="streams">${rdGroups}</div>${nativeResults(ctx,box)}`;
     $$('[data-si]', box).forEach(b => b.onclick = () => {
       const item=box._streams[+b.dataset.si];
-      if(item.native){ if(window.kushionDesktop?.openProvider) return window.kushionDesktop.openProvider(item.url); return void window.open(item.url,'_blank','noopener'); }
+      if(item.native) return openProviderPlayer(ctx, item.url, item.name);
       startStream({...ctx,srcUrl:item.a.url},item.s);
     });
   };
@@ -1085,6 +1085,30 @@ function openNativePlayer(ctx, stream) {
 
 /* ---------- player ---------- */
 let hls = null;
+function openProviderPlayer(ctx, url, name) {
+  $('#provider-player')?.remove();
+  const el = document.createElement('div');
+  el.id = 'provider-player';
+  el.className = 'player provider-player';
+  const sub = ctx.season ? ` · S${ctx.season}E${ctx.episode}` : '';
+  el.innerHTML = `<div class="ptop provider-top"><button class="btn sm" id="provider-back">← Back</button><div class="t">${esc(ctx.title + sub)} · ${esc(name || 'Kushion Server')}</div></div><div class="provider-loading"><span class="spin"></span> Loading ${esc(name || 'provider')}…</div><webview id="provider-webview" src="${esc(url)}" partition="persist:kushion-provider"></webview>`;
+  document.body.append(el);
+  const view = $('#provider-webview', el);
+  const loading = $('.provider-loading', el);
+  const close = () => el.remove();
+  $('#provider-back', el).onclick = close;
+  view.addEventListener('did-start-loading', () => loading.classList.remove('hide'));
+  view.addEventListener('did-stop-loading', () => loading.classList.add('hide'));
+  view.addEventListener('did-fail-load', e => {
+    if (e.errorCode === -3) return;
+    loading.classList.remove('hide');
+    loading.innerHTML = `<b>Provider failed to load.</b><br><button class="btn sm" id="provider-retry">Retry</button>`;
+    $('#provider-retry', loading).onclick = () => view.reload();
+  });
+  const onKey = e => { if (e.key === 'Escape') { close(); removeEventListener('keydown', onKey); } };
+  addEventListener('keydown', onKey);
+  el.addEventListener('remove', () => removeEventListener('keydown', onKey), { once: true });
+}
 function openPlayer(ctx, stream, opt = {}) {
   if (!opt.basic && SHELL === 'win') { nativeReady().then(ok => ok ? openNativePlayer(ctx, stream) : openPlayer(ctx, stream, { basic: true })); return; }
   $('#player')?.remove();
