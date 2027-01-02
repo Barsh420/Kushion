@@ -1150,7 +1150,7 @@ function openProviderPlayer(ctx, url, name, providerId) {
   const nextUrl = nextVid && nativeUrl(providerId,nextCtx);
   const historyKey = `${providerId||name}:${ctx.type}:${ctx.id}:${ctx.videoId}`;
   const saved = prof().watchHistory?.[historyKey];
-  el.innerHTML = `<div class="ptop provider-top"><button class="btn sm" id="provider-back">← Back</button><div class="t">${esc(ctx.title + sub)} · ${esc(name || 'Kushion Server')}</div>${nextVid ? '<button class="btn sm" id="provider-next">Next episode ⏭</button>' : ''}</div>
+  el.innerHTML = `<div class="ptop provider-top"><button class="btn sm" id="provider-back">← Back</button><div class="t">${esc(ctx.title + sub)} · ${esc(name || 'Kushion Server')}</div>${nextVid ? '<button class="btn sm" id="provider-next"><span class="provider-next-icon" aria-hidden="true">▶</span> Next episode</button>' : ''}</div>
     <div class="provider-loading"><span class="spin"></span> Loading ${esc(name || 'provider')}…</div>
     <webview id="provider-webview" src="${esc(url)}" partition="persist:kushion-provider" allowpopups></webview>
     <div class="provider-controls" id="provider-controls">
