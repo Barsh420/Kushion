@@ -228,6 +228,10 @@ async function homeView() {
   if (cont.length) {
     rows.insertAdjacentHTML('beforeend', `<section class="rowsec"><div class="rowhead"><h2>Continue watching</h2></div><div class="scroller">${cont.map(c => cardHtml({ id: c.id, type: c.type, name: c.name, poster: c.poster }, { pct: Math.min(100, c.d ? c.t / c.d * 100 : 0), sub: c.season ? `S${c.season} · E${c.episode}` : 'Resume' })).join('')}</div></section>`);
   }
+  const history = Object.values(p.watchHistory || {}).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,20);
+  if (history.length) {
+    rows.insertAdjacentHTML('beforeend', `<section class="rowsec"><div class="rowhead"><h2>Watch history</h2><span class="muted">Provider + episode</span></div><div class="scroller">${history.map(h => cardHtml({ id:h.id, type:h.type, name:h.name, poster:h.poster }, { sub:(h.season ? `S${h.season} · E${h.episode}` : 'Movie') + ' · ' + (h.provider || 'Kushion Server') })).join('')}</div></section>`);
+  }
   if (p.favs.length) rows.insertAdjacentHTML('beforeend', rowHtml('My library', p.favs.slice().reverse().slice(0, 30)));
   const cats = [];
   addons().forEach(a => (a.manifest.catalogs || []).forEach(c => { if (!extraReq(c).length) cats.push({ a, c }); }));
