@@ -165,7 +165,7 @@ function hideToTray(){
 function createWindow(){
  win=new BrowserWindow({width:1320,height:860,minWidth:480,minHeight:480,show:false,title:'Kushion',backgroundColor:'#1a0b2e',autoHideMenuBar:true,
   icon:path.join(ROOT,'windows','Kushion.ico'),
-  webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false}});
+  webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,sandbox:true,nodeIntegration:false,spellcheck:false,webviewTag:true}});
  win.once('ready-to-show',()=>win.show());
  win.on('closed',()=>{win=null});
  win.on('close',e=>{if(tray&&!quitting&&!closed){e.preventDefault();hideToTray()}});
@@ -178,8 +178,9 @@ function createWindow(){
  adblock.setup(session.defaultSession,wc,home,isKushion);menu();
  cache.start(session.defaultSession,app.getPath('userData'));
  // Links on Kushion's own pages open in the normal browser (see preload.js).
- // Anything else that asks for a new window, such as a pop-up from an embedded player, is refused.
- wc.setWindowOpenHandler(({url})=>isProvider(url)?(openProviderWindow(url),{action:'deny'}):{action:'deny'});
+ // Keep provider playback inside the main Kushion window. Popups are refused; the frontend
+ // renders an Electron <webview> overlay for approved provider pages instead.
+ wc.setWindowOpenHandler(()=>({action:'deny'}));
  const stay=e=>{if(e.isMainFrame!==false&&!isKushion(e.url))e.preventDefault()};
  wc.on('will-navigate',stay);wc.on('will-redirect',stay);
  const noAdJump=e=>{try{if(!e.isMainFrame&&e.frame?.parent&&/^http/.test(e.frame.url)&&adblock.adPage(e.url,e.frame.url))e.preventDefault()}catch{}};
